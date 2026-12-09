@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS - Oportunidades sin fronteras</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #050b1b;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #071b46, #003c83);
+    border-bottom: 2px solid #00bfff;
+}
+
+header h1 {
+    font-size: 42px;
+    margin: 0;
+    letter-spacing: 5px;
+}
+
+header p {
+    color: #b9dcff;
+}
+
+main {
+    padding: 20px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.bienvenida {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.bienvenida h2 {
+    color: #00c8ff;
+}
+
+.boton {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    margin: 14px 0;
+    border: 1px solid #00bfff;
+    border-radius: 14px;
+    background: #10264c;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.boton:active {
+    background: #0756a8;
+}
+
+#mensaje {
+    display: none;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 12px;
+    background: #12365c;
+    border: 1px solid #00c8ff;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #829bbd;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>NEXUS</h1>
+    <p>El futuro se construye conectados</p>
+</header>
+
+<main>
+
+    <section class="bienvenida">
+        <h2>¡Bienvenido a NEXUS!</h2>
+        <p>Un mundo de conexiones y oportunidades sin fronteras.</p>
+    </section>
+
+    <button class="boton" onclick="mostrar('IA')">
+        🤖 NEXUS AI<br>Tu asistente inteligente
+    </button>
+
+    <button class="boton" onclick="mostrar('SOCIAL')">
+        👥 NEXUS SOCIAL<br>Conecta con personas
+    </button>
+
+    <button class="boton" onclick="mostrar('TRABAJO')">
+        💼 NEXUS WORK<br>Descubre oportunidades
+    </button>
+
+    <button class="boton" onclick="mostrar('APRENDIZAJE')">
+        📚 NEXUS LEARN<br>Aprende y progresa
+    </button>
+
+    <button class="boton" onclick="mostrar('MUNDO')">
+        🌎 NEXUS WORLD<br>Conexiones internacionales
+    </button>
+
+    <div id="mensaje"></div>
+
+</main>
+
+<footer>
+    NEXUS © 2026<br>
+    Oportunidades sin fronteras.
+</footer>
+
+<script>
+function mostrar(seccion) {
+    let mensaje = document.getElementById("mensaje");
+
+    let textos = {
+        IA: "Bienvenido a NEXUS AI. Estamos preparando tu asistente inteligente.",
+        SOCIAL: "NEXUS SOCIAL: próximamente podrás conectar con personas.",
+        TRABAJO: "NEXUS WORK: estamos preparando un espacio de oportunidades laborales.",
+        APRENDIZAJE: "NEXUS LEARN: pronto podrás aprender y desarrollar nuevas habilidades.",
+        MUNDO: "NEXUS WORLD: conecta con el mundo sin fronteras."
+    };
+
+    mensaje.style.display = "block";
+    mensaje.innerHTML = textos[seccion];
+}
+</script>
+
+</body>
+</html>
