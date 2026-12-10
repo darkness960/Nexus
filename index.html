@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#02091d">
 <meta name="description" content="NEXUS: conecta, aprende, trabaja y descubre un universo de posibilidades.">
-<title>NEXUS | El futuro está conectado — V4 móvil</title>
+<title>NEXUS | El futuro está conectado — V5 móvil</title>
 <style>
 :root{
   --night:#020817;--navy:#031638;--blue:#087dff;--cyan:#00eaff;
@@ -188,6 +188,49 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* NEXUS V5 — refinamiento visual móvil */
+@media(max-width:760px){
+  .hero{padding:24px 14px 30px;}
+  .earth{width:176px;height:176px;left:8px;top:52px;opacity:.48;}
+  .future-city{width:100%;opacity:.68;background-position:56% center;mask-image:linear-gradient(90deg,#000 0%,#000 100%);}
+  .hero:before{background:linear-gradient(90deg,rgba(2,8,23,.38),rgba(2,8,23,.18) 55%,rgba(2,8,23,.28)),linear-gradient(180deg,rgba(2,8,23,.16),rgba(2,8,23,.20) 55%,#02091d 100%);}
+  .hero-content{max-width:600px;}
+  .hero h1{font-size:clamp(46px,12vw,70px);letter-spacing:3px;}
+  .tagline{margin:7px 0 13px;letter-spacing:1.8px;}
+  .hero h2{margin:12px 0 8px;}
+  .hero p{max-width:460px;}
+  .hero-cta{margin-top:15px;padding:11px 17px;}
+  .explore-strip{margin-top:0;}
+  .modules{padding:8px 0 20px;}
+  .cards{gap:14px;padding:0 4%;}
+  .card{height:190px;min-height:190px;grid-template-columns:39% 61%;border-radius:17px;}
+  .card-image{height:100%;min-height:0;}
+  .card-body{height:100%;min-height:0;padding:10px 9px;justify-content:center;gap:5px;}
+  .card h3{font-size:clamp(15px,4.2vw,18px);line-height:1.15;margin:0 0 3px;}
+  .card p{font-size:12px;line-height:1.3;flex:0 1 auto;margin:0;}
+  .card-button{margin-top:5px;min-width:88%;padding:8px 9px;font-size:12px;}
+}
+@media(max-width:390px){
+  .earth{width:155px;height:155px;left:4px;top:56px;}
+  .card{height:184px;min-height:184px;grid-template-columns:37% 63%;}
+  .card-body{padding:8px 7px;}
+  .card h3{font-size:15px;}
+  .card p{font-size:11px;}
+  .card-button{font-size:11px;padding:7px 6px;}
+}
+@media(min-width:761px){
+  .earth{left:-35px;width:390px;height:390px;}
+  .hero-content{margin-left:4%;}
+  .card{min-height:300px;}
+  .card-image{height:clamp(145px,14vw,190px);}
+}
+.card,.card-button,.hero-cta,.main-nav a{will-change:transform;}
+.card{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;}
+.card:focus-within{border-color:#8ffaff;box-shadow:0 0 16px #5df5ff,0 0 35px #007bff;}
+.main-nav a:focus-visible,.hero-cta:focus-visible,.card-button:focus-visible,.profile-btn:focus-visible,.modal-close:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+
 </style>
 </head>
 <body>
@@ -307,4 +350,4 @@ a{color:inherit}
 })();
 </script>
 </body>
-</html>
+  </html>
