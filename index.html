@@ -3,479 +3,470 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>NEXUS | El futuro está conectado</title>
-
-<meta name="description" content="NEXUS, un universo de inteligencia, tecnología, aprendizaje y oportunidades.">
+<title>NEXUS 2.0 | El futuro está conectado</title>
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --azul: #00c8ff;
-    --azul-claro: #69e5ff;
-    --fondo: #020817;
-    --blanco: #ffffff;
-}
-
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
+    background: #050b19;
     color: white;
     min-height: 100vh;
-
-    background:
-    linear-gradient(
-        rgba(0, 5, 20, 0.72),
-        rgba(0, 8, 25, 0.85)
-    ),
-    url('nexus-fondo.png') center center / cover fixed no-repeat;
-
 }
 
-/* ENCABEZADO */
+:root {
+    --azul: #00c8ff;
+    --fondo: #071326;
+}
 
 header {
-    width: 100%;
-    padding: 20px 5%;
+    padding: 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0, 8, 25, 0.85);
-    border-bottom: 1px solid rgba(0, 200, 255, 0.4);
-    flex-wrap: wrap;
-    gap: 15px;
+    background: #071326;
+    border-bottom: 1px solid #00c8ff55;
 }
 
 .logo {
-    font-size: 30px;
+    color: var(--azul);
+    font-size: 28px;
     font-weight: bold;
     letter-spacing: 4px;
-    color: var(--azul);
-    text-shadow: 0 0 15px var(--azul);
 }
 
-nav {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    background: var(--azul);
+    color: #00111c;
+    font-weight: bold;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-    transition: 0.3s;
+button:hover {
+    background: white;
 }
 
-nav a:hover {
-    color: var(--azul);
-    text-shadow: 0 0 12px var(--azul);
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 15px;
 }
 
-/* PRESENTACIÓN */
+.pantalla {
+    display: none;
+}
+
+.pantalla.activa {
+    display: block;
+}
 
 .hero {
     text-align: center;
-    padding: 75px 20px 45px;
+    padding: 55px 15px;
+    background: linear-gradient(135deg, #071326, #003b65);
+    border: 1px solid #00c8ff55;
+    border-radius: 18px;
+    margin-bottom: 30px;
 }
 
 .hero h1 {
-    font-size: clamp(45px, 9vw, 85px);
-    letter-spacing: 8px;
-    color: white;
-    text-shadow:
-        0 0 10px #00c8ff,
-        0 0 30px #008cff;
-}
-
-.eslogan {
-    color: var(--azul-claro);
-    letter-spacing: 5px;
-    font-size: 15px;
-    margin-top: 12px;
-}
-
-.hero h2 {
-    margin-top: 45px;
-    font-size: clamp(25px, 5vw, 38px);
-}
-
-.hero h2 span {
+    font-size: clamp(38px, 8vw, 65px);
     color: var(--azul);
+    letter-spacing: 8px;
 }
 
 .hero p {
-    max-width: 700px;
-    margin: 20px auto;
-    line-height: 1.8;
-    color: #d8eaff;
-    font-size: 16px;
+    margin: 15px 0;
+    font-size: 18px;
 }
 
-/* TÍTULO DE MÓDULOS */
-
-.titulo-modulos {
-    text-align: center;
-    margin: 35px 15px;
-    color: var(--azul-claro);
-    font-size: 23px;
-    letter-spacing: 4px;
-    text-shadow: 0 0 15px var(--azul);
-}
-
-/* TARJETAS */
-
-.modulos {
+.tarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 22px;
-    padding: 20px 5% 60px;
-    max-width: 1500px;
-    margin: auto;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
 }
 
 .tarjeta {
-    background: rgba(0, 15, 40, 0.88);
-    border: 1px solid rgba(0, 200, 255, 0.65);
-    border-radius: 18px;
-    padding: 30px 20px;
+    background: #0c1d35;
+    border: 1px solid #00c8ff55;
+    border-radius: 14px;
+    padding: 25px;
     text-align: center;
-    min-height: 245px;
-    transition: 0.35s;
-    box-shadow: 0 0 15px rgba(0, 150, 255, 0.15);
-}
-
-.tarjeta:hover {
-    transform: translateY(-9px);
-    border-color: white;
-    box-shadow: 0 0 30px rgba(0, 200, 255, 0.5);
-}
-
-.icono {
-    font-size: 45px;
-    margin-bottom: 18px;
-}
-
-.tarjeta h3 {
-    color: var(--azul-claro);
-    font-size: 21px;
-    margin-bottom: 15px;
-}
-
-.tarjeta p {
-    color: #d4e5f5;
-    font-size: 14px;
-    line-height: 1.7;
-    min-height: 65px;
-}
-
-/* BOTONES */
-
-.boton {
-    display: inline-block;
-    margin-top: 18px;
-    padding: 11px 23px;
-    background: linear-gradient(90deg, #007bff, #00cfff);
-    color: white;
-    text-decoration: none;
-    border-radius: 25px;
-    border: none;
-    font-weight: bold;
-    cursor: pointer;
     transition: 0.3s;
 }
 
-.boton:hover {
-    box-shadow: 0 0 20px var(--azul);
-    transform: scale(1.05);
+.tarjeta:hover {
+    transform: translateY(-5px);
+    border-color: var(--azul);
+    box-shadow: 0 0 18px #00c8ff55;
 }
 
-/* VENTANA DE MÓDULOS */
-
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    inset: 0;
-    background: rgba(0, 3, 15, 0.94);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+.tarjeta .icono {
+    font-size: 42px;
+    margin-bottom: 15px;
 }
 
-.modal-contenido {
-    width: 100%;
-    max-width: 500px;
-    padding: 35px;
-    text-align: center;
-    background: #07162d;
-    border: 1px solid var(--azul);
-    border-radius: 20px;
-    box-shadow: 0 0 35px rgba(0, 200, 255, 0.4);
-}
-
-.modal-contenido h2 {
+.tarjeta h3 {
     color: var(--azul);
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    color: #bdcddd;
+    min-height: 45px;
+    margin-bottom: 18px;
+}
+
+.formulario {
+    max-width: 420px;
+    margin: 35px auto;
+    background: #0c1d35;
+    border: 1px solid #00c8ff66;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.formulario h2 {
+    color: var(--azul);
+    text-align: center;
     margin-bottom: 20px;
 }
 
-.modal-contenido p {
-    line-height: 1.7;
-    color: #d4e5f5;
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    border: 1px solid #31516b;
+    border-radius: 8px;
+    background: #071326;
+    color: white;
+    font-size: 16px;
 }
 
-/* PIE DE PÁGINA */
+.formulario button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.enlace {
+    color: var(--azul);
+    text-align: center;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+#mensaje {
+    text-align: center;
+    color: #ffcf70;
+    margin-top: 12px;
+}
+
+.perfil {
+    background: #0c1d35;
+    border: 1px solid #00c8ff55;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+}
+
+.modulo {
+    background: #0c1d35;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #00c8ff55;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.modulo h2 {
+    color: var(--azul);
+    margin-bottom: 15px;
+}
 
 footer {
     text-align: center;
-    padding: 30px 15px;
-    background: rgba(0, 5, 20, 0.9);
-    border-top: 1px solid rgba(0, 200, 255, 0.4);
-    color: #9bbbd0;
-    font-size: 13px;
+    padding: 30px;
+    color: #8ba4bb;
+    border-top: 1px solid #00c8ff33;
+    margin-top: 40px;
 }
-
-footer span {
-    color: var(--azul);
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 600px) {
-
-    header {
-        justify-content: center;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 13px;
-    }
-
-    nav a {
-        font-size: 11px;
-    }
-
-    .hero {
-        padding-top: 55px;
-    }
-
-    .modulos {
-        grid-template-columns: 1fr;
-        padding-left: 7%;
-        padding-right: 7%;
-    }
-
-}
-
 </style>
 </head>
 
 <body>
 
 <header>
-
-    <div class="logo">✦ NEXUS</div>
-
-    <nav>
-        <a href="#inicio">⌂ Inicio</a>
-        <a href="#modulos">NEXUS AI</a>
-        <a href="#modulos">SOCIAL</a>
-        <a href="#modulos">WORK</a>
-        <a href="#modulos">LEARN</a>
-        <a href="#modulos">WORLD</a>
-    </nav>
-
+    <div class="logo">NEXUS</div>
+    <button onclick="mostrar('inicio')">Inicio</button>
 </header>
 
-<section class="hero" id="inicio">
+<main>
 
-    <h1>NEXUS</h1>
+<section id="inicio" class="pantalla activa">
 
-    <div class="eslogan">
-        EL FUTURO ESTÁ CONECTADO
+    <div class="hero">
+        <h1>NEXUS 2.0</h1>
+        <p>EL FUTURO ESTÁ CONECTADO</p>
+        <p>Un mundo de inteligencia, oportunidades y conexiones.</p>
+
+        <button onclick="mostrar('registro')">Crear cuenta</button>
+        <button onclick="mostrar('login')">Iniciar sesión</button>
     </div>
 
-    <h2>
-        Bienvenido al universo <span>NEXUS</span>
+    <h2 style="text-align:center;color:#00c8ff;">
+        EXPLORA EL UNIVERSO NEXUS
     </h2>
 
-    <p>
-        Un espacio donde la inteligencia, la tecnología,
-        el conocimiento y las oportunidades se unen
-        para construir un nuevo futuro.
-    </p>
+    <div class="tarjetas">
 
+        <div class="tarjeta">
+            <div class="icono">🤖</div>
+            <h3>NEXUS AI</h3>
+            <p>Inteligencia artificial y asistencia inteligente.</p>
+            <button onclick="abrirModulo('ai')">Explorar</button>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🌐</div>
+            <h3>NEXUS SOCIAL</h3>
+            <p>Conecta con personas de todo el mundo.</p>
+            <button onclick="abrirModulo('social')">Explorar</button>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">💼</div>
+            <h3>NEXUS WORK</h3>
+            <p>Empleo, proyectos y oportunidades.</p>
+            <button onclick="abrirModulo('work')">Explorar</button>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🎓</div>
+            <h3>NEXUS LEARN</h3>
+            <p>Aprendizaje y formación continua.</p>
+            <button onclick="abrirModulo('learn')">Explorar</button>
+        </div>
+
+        <div class="tarjeta">
+            <div class="icono">🌎</div>
+            <h3>NEXUS WORLD</h3>
+            <p>Descubre el mundo y sus posibilidades.</p>
+            <button onclick="abrirModulo('world')">Explorar</button>
+        </div>
+
+    </div>
 </section>
 
-<h2 class="titulo-modulos" id="modulos">
-    EXPLORA NUESTRO UNIVERSO
-</h2>
+<section id="registro" class="pantalla">
+    <div class="formulario">
+        <h2>CREAR CUENTA</h2>
 
-<section class="modulos">
+        <input id="nombreRegistro" placeholder="Nombre completo">
+        <input id="emailRegistro" type="email" placeholder="Correo electrónico">
+        <input id="claveRegistro" type="password" placeholder="Contraseña">
 
-    <div class="tarjeta">
+        <button onclick="registrar()">Registrarme</button>
 
-        <div class="icono">🤖</div>
-
-        <h3>NEXUS AI</h3>
-
-        <p>
-            Inteligencia artificial,
-            asistencia y nuevas
-            posibilidades.
+        <p class="enlace" onclick="mostrar('login')">
+            Ya tengo una cuenta
         </p>
 
-        <button class="boton"
-        onclick="openModule('NEXUS AI')">
-            Explorar →
-        </button>
-
+        <p id="mensaje"></p>
     </div>
-
-    <div class="tarjeta">
-
-        <div class="icono">🌐</div>
-
-        <h3>NEXUS SOCIAL</h3>
-
-        <p>
-            Conecta personas,
-            comparte ideas y
-            crea comunidades.
-        </p>
-
-        <button class="boton"
-        onclick="openModule('NEXUS SOCIAL')">
-            Explorar →
-        </button>
-
-    </div>
-
-    <div class="tarjeta">
-
-        <div class="icono">🤝</div>
-
-        <h3>NEXUS WORK</h3>
-
-        <p>
-            Trabajo, proyectos
-            y oportunidades
-            profesionales.
-        </p>
-
-        <button class="boton"
-        onclick="openModule('NEXUS WORK')">
-            Explorar →
-        </button>
-
-    </div>
-
-    <div class="tarjeta">
-
-        <div class="icono">📚</div>
-
-        <h3>NEXUS LEARN</h3>
-
-        <p>
-            Aprendizaje,
-            formación y
-            desarrollo personal.
-        </p>
-
-        <button class="boton"
-        onclick="openModule('NEXUS LEARN')">
-            Explorar →
-        </button>
-
-    </div>
-
-    <div class="tarjeta">
-
-        <div class="icono">🌍</div>
-
-        <h3>NEXUS WORLD</h3>
-
-        <p>
-            Información,
-            conexión global
-            y descubrimiento.
-        </p>
-
-        <button class="boton"
-        onclick="openModule('NEXUS WORLD')">
-            Explorar →
-        </button>
-
-    </div>
-
 </section>
 
-<!-- VENTANA EMERGENTE -->
+<section id="login" class="pantalla">
+    <div class="formulario">
+        <h2>INICIAR SESIÓN</h2>
 
-<div class="modal" id="modal">
+        <input id="emailLogin" type="email" placeholder="Correo electrónico">
+        <input id="claveLogin" type="password" placeholder="Contraseña">
 
-    <div class="modal-contenido">
+        <button onclick="iniciarSesion()">Entrar a NEXUS</button>
 
-        <h2 id="modalTitulo">NEXUS</h2>
-
-        <p id="modalTexto">
-            Bienvenido a NEXUS.
+        <p class="enlace" onclick="mostrar('registro')">
+            Crear una cuenta nueva
         </p>
 
-        <button class="boton" onclick="closeModule()">
-            Volver
-        </button>
-
+        <p id="mensajeLogin"></p>
     </div>
+</section>
 
-</div>
+<section id="cuenta" class="pantalla">
+    <div class="perfil">
+        <h2 style="color:#00c8ff;">MI PERFIL NEXUS</h2>
+        <h3 id="nombrePerfil"></h3>
+        <p id="correoPerfil"></p>
+
+        <br>
+        <button onclick="mostrar('inicio')">Ir al inicio</button>
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+</section>
+
+<section id="contenidoModulo" class="pantalla">
+    <div class="modulo">
+        <h2 id="tituloModulo"></h2>
+        <p id="descripcionModulo"></p>
+        <br>
+        <button onclick="mostrar('inicio')">Volver a NEXUS</button>
+    </div>
+</section>
+
+</main>
 
 <footer>
-
-    <p>
-        © 2026 <span>NEXUS</span> |
-        EL FUTURO ESTÁ CONECTADO
-    </p>
-
-    <p style="margin-top:10px;">
-        Inteligencia • Tecnología • Conocimiento • Oportunidades
-    </p>
-
+    <p>© 2026 NEXUS 2.0</p>
+    <p>EL FUTURO ESTÁ CONECTADO</p>
 </footer>
 
 <script>
 
-function openModule(nombre) {
+function mostrar(id) {
+    document.querySelectorAll('.pantalla').forEach(p => {
+        p.classList.remove('activa');
+    });
 
-    document.getElementById("modalTitulo").textContent = nombre;
-
-    document.getElementById("modalTexto").textContent =
-    "Bienvenido a " + nombre +
-    ". Estamos construyendo nuevas experiencias, herramientas y oportunidades para ti.";
-
-    document.getElementById("modal").style.display = "flex";
-
+    document.getElementById(id).classList.add('activa');
 }
 
-function closeModule() {
+function registrar() {
 
-    document.getElementById("modal").style.display = "none";
+    const nombre = document.getElementById('nombreRegistro').value.trim();
+    const email = document.getElementById('emailRegistro').value.trim().toLowerCase();
+    const clave = document.getElementById('claveRegistro').value;
 
-}
+    const mensaje = document.getElementById('mensaje');
 
-document.getElementById("modal").addEventListener("click", function(e) {
-
-    if (e.target === this) {
-        closeModule();
+    if (!nombre || !email || !clave) {
+        mensaje.textContent = "Completa todos los campos.";
+        return;
     }
 
-});
+    if (clave.length < 6) {
+        mensaje.textContent = "La contraseña debe tener al menos 6 caracteres.";
+        return;
+    }
+
+    let usuarios = JSON.parse(localStorage.getItem('nexusUsuarios')) || [];
+
+    if (usuarios.some(u => u.email === email)) {
+        mensaje.textContent = "Este correo ya está registrado.";
+        return;
+    }
+
+    usuarios.push({
+        nombre: nombre,
+        email: email,
+        clave: clave
+    });
+
+    localStorage.setItem('nexusUsuarios', JSON.stringify(usuarios));
+
+    mensaje.textContent = "¡Cuenta creada correctamente!";
+
+    setTimeout(() => mostrar('login'), 1200);
+}
+
+function iniciarSesion() {
+
+    const email = document.getElementById('emailLogin').value.trim().toLowerCase();
+    const clave = document.getElementById('claveLogin').value;
+
+    const usuarios = JSON.parse(localStorage.getItem('nexusUsuarios')) || [];
+
+    const usuario = usuarios.find(u =>
+        u.email === email && u.clave === clave
+    );
+
+    if (!usuario) {
+        document.getElementById('mensajeLogin').textContent =
+            "Correo o contraseña incorrectos.";
+        return;
+    }
+
+    localStorage.setItem('nexusSesion', usuario.email);
+
+    cargarPerfil(usuario);
+}
+
+function cargarPerfil(usuario) {
+
+    document.getElementById('nombrePerfil').textContent =
+        "Bienvenido, " + usuario.nombre;
+
+    document.getElementById('correoPerfil').textContent =
+        usuario.email;
+
+    mostrar('cuenta');
+}
+
+function cerrarSesion() {
+    localStorage.removeItem('nexusSesion');
+    mostrar('inicio');
+}
+
+function abrirModulo(tipo) {
+
+    const modulos = {
+
+        ai: {
+            titulo: "NEXUS AI 🤖",
+            descripcion: "Tu espacio de inteligencia artificial. Próximamente podrás interactuar con un asistente inteligente."
+        },
+
+        social: {
+            titulo: "NEXUS SOCIAL 🌐",
+            descripcion: "Un espacio para conectar, compartir ideas y conocer personas."
+        },
+
+        work: {
+            titulo: "NEXUS WORK 💼",
+            descripcion: "Encuentra oportunidades laborales, proyectos y nuevas posibilidades."
+        },
+
+        learn: {
+            titulo: "NEXUS LEARN 🎓",
+            descripcion: "Aprende nuevas habilidades y desarrolla tu conocimiento."
+        },
+
+        world: {
+            titulo: "NEXUS WORLD 🌎",
+            descripcion: "Explora información, lugares y oportunidades alrededor del mundo."
+        }
+
+    };
+
+    document.getElementById('tituloModulo').textContent =
+        modulos[tipo].titulo;
+
+    document.getElementById('descripcionModulo').textContent =
+        modulos[tipo].descripcion;
+
+    mostrar('contenidoModulo');
+}
+
+// Recuperar sesión al abrir la aplicación
+
+const sesion = localStorage.getItem('nexusSesion');
+
+if (sesion) {
+    const usuarios = JSON.parse(localStorage.getItem('nexusUsuarios')) || [];
+    const usuario = usuarios.find(u => u.email === sesion);
+
+    if (usuario) {
+        cargarPerfil(usuario);
+    }
+}
 
 </script>
 
