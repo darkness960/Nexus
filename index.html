@@ -3,145 +3,480 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS - Oportunidades sin fronteras</title>
+
+<title>NEXUS | El futuro está conectado</title>
+
+<meta name="description" content="NEXUS, un universo de inteligencia, tecnología, aprendizaje y oportunidades.">
 
 <style>
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #050b1b;
-    color: white;
+:root {
+    --azul: #00c8ff;
+    --azul-claro: #69e5ff;
+    --fondo: #020817;
+    --blanco: #ffffff;
 }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    min-height: 100vh;
+
+    background:
+    linear-gradient(
+        rgba(0, 5, 20, 0.72),
+        rgba(0, 8, 25, 0.85)
+    ),
+    url('nexus-fondo.png') center center / cover fixed no-repeat;
+
+}
+
+/* ENCABEZADO */
 
 header {
+    width: 100%;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 8, 25, 0.85);
+    border-bottom: 1px solid rgba(0, 200, 255, 0.4);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: var(--azul);
+    text-shadow: 0 0 15px var(--azul);
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--azul);
+    text-shadow: 0 0 12px var(--azul);
+}
+
+/* PRESENTACIÓN */
+
+.hero {
     text-align: center;
-    padding: 30px 15px;
-    background: linear-gradient(135deg, #071b46, #003c83);
-    border-bottom: 2px solid #00bfff;
+    padding: 75px 20px 45px;
 }
 
-header h1 {
-    font-size: 42px;
-    margin: 0;
+.hero h1 {
+    font-size: clamp(45px, 9vw, 85px);
+    letter-spacing: 8px;
+    color: white;
+    text-shadow:
+        0 0 10px #00c8ff,
+        0 0 30px #008cff;
+}
+
+.eslogan {
+    color: var(--azul-claro);
     letter-spacing: 5px;
+    font-size: 15px;
+    margin-top: 12px;
 }
 
-header p {
-    color: #b9dcff;
+.hero h2 {
+    margin-top: 45px;
+    font-size: clamp(25px, 5vw, 38px);
 }
 
-main {
-    padding: 20px;
-    max-width: 650px;
+.hero h2 span {
+    color: var(--azul);
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.8;
+    color: #d8eaff;
+    font-size: 16px;
+}
+
+/* TÍTULO DE MÓDULOS */
+
+.titulo-modulos {
+    text-align: center;
+    margin: 35px 15px;
+    color: var(--azul-claro);
+    font-size: 23px;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px var(--azul);
+}
+
+/* TARJETAS */
+
+.modulos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    padding: 20px 5% 60px;
+    max-width: 1500px;
     margin: auto;
 }
 
-.bienvenida {
+.tarjeta {
+    background: rgba(0, 15, 40, 0.88);
+    border: 1px solid rgba(0, 200, 255, 0.65);
+    border-radius: 18px;
+    padding: 30px 20px;
     text-align: center;
-    padding: 20px 10px;
+    min-height: 245px;
+    transition: 0.35s;
+    box-shadow: 0 0 15px rgba(0, 150, 255, 0.15);
 }
 
-.bienvenida h2 {
-    color: #00c8ff;
+.tarjeta:hover {
+    transform: translateY(-9px);
+    border-color: white;
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.5);
 }
+
+.icono {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.tarjeta h3 {
+    color: var(--azul-claro);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.tarjeta p {
+    color: #d4e5f5;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 65px;
+}
+
+/* BOTONES */
 
 .boton {
-    display: block;
-    width: 100%;
-    padding: 18px;
-    margin: 14px 0;
-    border: 1px solid #00bfff;
-    border-radius: 14px;
-    background: #10264c;
+    display: inline-block;
+    margin-top: 18px;
+    padding: 11px 23px;
+    background: linear-gradient(90deg, #007bff, #00cfff);
     color: white;
-    font-size: 18px;
+    text-decoration: none;
+    border-radius: 25px;
+    border: none;
     font-weight: bold;
-    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.boton:active {
-    background: #0756a8;
+.boton:hover {
+    box-shadow: 0 0 20px var(--azul);
+    transform: scale(1.05);
 }
 
-#mensaje {
+/* VENTANA DE MÓDULOS */
+
+.modal {
     display: none;
-    padding: 18px;
-    margin-top: 20px;
-    border-radius: 12px;
-    background: #12365c;
-    border: 1px solid #00c8ff;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 3, 15, 0.94);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
+
+.modal-contenido {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    text-align: center;
+    background: #07162d;
+    border: 1px solid var(--azul);
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(0, 200, 255, 0.4);
+}
+
+.modal-contenido h2 {
+    color: var(--azul);
+    margin-bottom: 20px;
+}
+
+.modal-contenido p {
+    line-height: 1.7;
+    color: #d4e5f5;
+}
+
+/* PIE DE PÁGINA */
 
 footer {
     text-align: center;
-    padding: 25px;
-    color: #829bbd;
+    padding: 30px 15px;
+    background: rgba(0, 5, 20, 0.9);
+    border-top: 1px solid rgba(0, 200, 255, 0.4);
+    color: #9bbbd0;
+    font-size: 13px;
 }
+
+footer span {
+    color: var(--azul);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .modulos {
+        grid-template-columns: 1fr;
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>NEXUS</h1>
-    <p>El futuro se construye conectados</p>
+
+    <div class="logo">✦ NEXUS</div>
+
+    <nav>
+        <a href="#inicio">⌂ Inicio</a>
+        <a href="#modulos">NEXUS AI</a>
+        <a href="#modulos">SOCIAL</a>
+        <a href="#modulos">WORK</a>
+        <a href="#modulos">LEARN</a>
+        <a href="#modulos">WORLD</a>
+    </nav>
+
 </header>
 
-<main>
+<section class="hero" id="inicio">
 
-    <section class="bienvenida">
-        <h2>¡Bienvenido a NEXUS!</h2>
-        <p>Un mundo de conexiones y oportunidades sin fronteras.</p>
-    </section>
+    <h1>NEXUS</h1>
 
-    <button class="boton" onclick="mostrar('IA')">
-        🤖 NEXUS AI<br>Tu asistente inteligente
-    </button>
+    <div class="eslogan">
+        EL FUTURO ESTÁ CONECTADO
+    </div>
 
-    <button class="boton" onclick="mostrar('SOCIAL')">
-        👥 NEXUS SOCIAL<br>Conecta con personas
-    </button>
+    <h2>
+        Bienvenido al universo <span>NEXUS</span>
+    </h2>
 
-    <button class="boton" onclick="mostrar('TRABAJO')">
-        💼 NEXUS WORK<br>Descubre oportunidades
-    </button>
+    <p>
+        Un espacio donde la inteligencia, la tecnología,
+        el conocimiento y las oportunidades se unen
+        para construir un nuevo futuro.
+    </p>
 
-    <button class="boton" onclick="mostrar('APRENDIZAJE')">
-        📚 NEXUS LEARN<br>Aprende y progresa
-    </button>
+</section>
 
-    <button class="boton" onclick="mostrar('MUNDO')">
-        🌎 NEXUS WORLD<br>Conexiones internacionales
-    </button>
+<h2 class="titulo-modulos" id="modulos">
+    EXPLORA NUESTRO UNIVERSO
+</h2>
 
-    <div id="mensaje"></div>
+<section class="modulos">
 
-</main>
+    <div class="tarjeta">
+
+        <div class="icono">🤖</div>
+
+        <h3>NEXUS AI</h3>
+
+        <p>
+            Inteligencia artificial,
+            asistencia y nuevas
+            posibilidades.
+        </p>
+
+        <button class="boton"
+        onclick="openModule('NEXUS AI')">
+            Explorar →
+        </button>
+
+    </div>
+
+    <div class="tarjeta">
+
+        <div class="icono">🌐</div>
+
+        <h3>NEXUS SOCIAL</h3>
+
+        <p>
+            Conecta personas,
+            comparte ideas y
+            crea comunidades.
+        </p>
+
+        <button class="boton"
+        onclick="openModule('NEXUS SOCIAL')">
+            Explorar →
+        </button>
+
+    </div>
+
+    <div class="tarjeta">
+
+        <div class="icono">🤝</div>
+
+        <h3>NEXUS WORK</h3>
+
+        <p>
+            Trabajo, proyectos
+            y oportunidades
+            profesionales.
+        </p>
+
+        <button class="boton"
+        onclick="openModule('NEXUS WORK')">
+            Explorar →
+        </button>
+
+    </div>
+
+    <div class="tarjeta">
+
+        <div class="icono">📚</div>
+
+        <h3>NEXUS LEARN</h3>
+
+        <p>
+            Aprendizaje,
+            formación y
+            desarrollo personal.
+        </p>
+
+        <button class="boton"
+        onclick="openModule('NEXUS LEARN')">
+            Explorar →
+        </button>
+
+    </div>
+
+    <div class="tarjeta">
+
+        <div class="icono">🌍</div>
+
+        <h3>NEXUS WORLD</h3>
+
+        <p>
+            Información,
+            conexión global
+            y descubrimiento.
+        </p>
+
+        <button class="boton"
+        onclick="openModule('NEXUS WORLD')">
+            Explorar →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- VENTANA EMERGENTE -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-contenido">
+
+        <h2 id="modalTitulo">NEXUS</h2>
+
+        <p id="modalTexto">
+            Bienvenido a NEXUS.
+        </p>
+
+        <button class="boton" onclick="closeModule()">
+            Volver
+        </button>
+
+    </div>
+
+</div>
 
 <footer>
-    NEXUS © 2026<br>
-    Oportunidades sin fronteras.
+
+    <p>
+        © 2026 <span>NEXUS</span> |
+        EL FUTURO ESTÁ CONECTADO
+    </p>
+
+    <p style="margin-top:10px;">
+        Inteligencia • Tecnología • Conocimiento • Oportunidades
+    </p>
+
 </footer>
 
 <script>
-function mostrar(seccion) {
-    let mensaje = document.getElementById("mensaje");
 
-    let textos = {
-        IA: "Bienvenido a NEXUS AI. Estamos preparando tu asistente inteligente.",
-        SOCIAL: "NEXUS SOCIAL: próximamente podrás conectar con personas.",
-        TRABAJO: "NEXUS WORK: estamos preparando un espacio de oportunidades laborales.",
-        APRENDIZAJE: "NEXUS LEARN: pronto podrás aprender y desarrollar nuevas habilidades.",
-        MUNDO: "NEXUS WORLD: conecta con el mundo sin fronteras."
-    };
+function openModule(nombre) {
 
-    mensaje.style.display = "block";
-    mensaje.innerHTML = textos[seccion];
+    document.getElementById("modalTitulo").textContent = nombre;
+
+    document.getElementById("modalTexto").textContent =
+    "Bienvenido a " + nombre +
+    ". Estamos construyendo nuevas experiencias, herramientas y oportunidades para ti.";
+
+    document.getElementById("modal").style.display = "flex";
+
 }
+
+function closeModule() {
+
+    document.getElementById("modal").style.display = "none";
+
+}
+
+document.getElementById("modal").addEventListener("click", function(e) {
+
+    if (e.target === this) {
+        closeModule();
+    }
+
+});
+
 </script>
 
 </body>
