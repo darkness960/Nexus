@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#02091d">
 <meta name="description" content="NEXUS: conecta, aprende, trabaja y descubre un universo de posibilidades.">
-<title>NEXUS | El futuro está conectado</title>
+<title>NEXUS | El futuro está conectado — V4 móvil</title>
 <style>
 :root{
   --night:#020817;--navy:#031638;--blue:#087dff;--cyan:#00eaff;
@@ -156,16 +156,17 @@ a{color:inherit}
   .main-nav{width:100%;order:2;height:53px;gap:0;justify-content:space-around}
   .main-nav a{font-size:clamp(8px,2.1vw,10px);gap:3px;flex-direction:column;justify-content:center;padding:3px 1px}
   .nav-icon{font-size:18px}.profile-btn{display:none}
-  .hero{height:auto;min-height:470px;padding:20px 14px 28px;align-items:center}
-  .earth{width:260px;height:260px;left:-125px;top:55px;opacity:.78}
-  .future-city{width:100%;height:100%;opacity:.54;background-position:58% center;mask-image:linear-gradient(90deg,transparent 0%,#000 35%)}
-  .hero:before{background:linear-gradient(180deg,rgba(2,8,23,.12),rgba(2,8,23,.22) 50%,#02091d 100%)}
-  .hero-content{width:100%;margin:0;padding:20px 4px 10px}
-  .hero h1{font-size:clamp(58px,15vw,88px);letter-spacing:5px}
-  .tagline{font-size:clamp(11px,3vw,14px);letter-spacing:2.5px;margin:7px 0 23px}
-  .hero h2{font-size:clamp(22px,6vw,28px);line-height:1.25;margin:22px 0 12px}
-  .hero p{font-size:15px;line-height:1.65;max-width:480px}
-  .desktop-break{display:none}.hero-cta{margin-top:23px;padding:13px 24px}
+  /* PORTADA MÓVIL COMPACTA: evita el gran hueco vertical */
+  .hero{height:auto;min-height:0;padding:28px 14px 38px;align-items:center}
+  .earth{width:205px;height:205px;left:-72px;top:38px;opacity:.62}
+  .future-city{width:100%;height:100%;opacity:.58;background-position:58% center;mask-image:linear-gradient(90deg,transparent 0%,#000 18%)}
+  .hero:before{background:linear-gradient(180deg,rgba(2,8,23,.18),rgba(2,8,23,.25) 55%,#02091d 100%)}
+  .hero-content{width:100%;max-width:620px;margin:0;padding:0 4px;text-align:center}
+  .hero h1{font-size:clamp(48px,13vw,76px);letter-spacing:4px;line-height:1}
+  .tagline{font-size:clamp(10px,2.8vw,13px);letter-spacing:2px;margin:8px 0 16px}
+  .hero h2{font-size:clamp(20px,5.6vw,26px);line-height:1.2;margin:14px 0 9px}
+  .hero p{font-size:14px;line-height:1.45;max-width:500px}
+  .desktop-break{display:none}.hero-cta{margin-top:17px;padding:12px 19px;font-size:14px}
   .explore-strip{font-size:16px;letter-spacing:1px;min-height:48px;gap:8px}
   .cards{grid-template-columns:1fr;gap:17px;padding:0 4%}
   .card{display:grid;grid-template-columns:42% 58%;min-height:170px;border-radius:18px}
@@ -306,4 +307,4 @@ a{color:inherit}
 })();
 </script>
 </body>
-  </html>
+</html>
