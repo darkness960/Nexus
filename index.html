@@ -1,14 +1,14 @@
-<!DOCTYPE html>
-<html lang="es">
+<!DOCTYPE html><html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NEXUS | El futuro está conectado</title><meta name="description" content="NEXUS: inteligencia, tecnología, aprendizaje y oportunidades en un universo conectado."><style>
 
-<title>NEXUS | El futuro está conectado</title>
-
-<meta name="description" content="NEXUS, un universo de inteligencia, tecnología, aprendizaje y oportunidades.">
-
-<style>
+:root {
+    --azul: #00c8ff;
+    --cian: #69e5ff;
+    --fondo: #020817;
+    --blanco: #ffffff;
+}
 
 * {
     margin: 0;
@@ -16,59 +16,64 @@
     box-sizing: border-box;
 }
 
-:root {
-    --azul: #00c8ff;
-    --azul-claro: #69e5ff;
-    --fondo: #020817;
-    --blanco: #ffffff;
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    color: white;
-    min-height: 100vh;
-
+    color: var(--blanco);
     background:
-    linear-gradient(
-        rgba(0, 5, 20, 0.72),
-        rgba(0, 8, 25, 0.85)
-    ),
-    url('nexus-fondo.png') center center / cover fixed no-repeat;
-
+        radial-gradient(ellipse at 50% 15%, #07365c 0%, transparent 48%),
+        radial-gradient(ellipse at 10% 65%, #041b3b 0%, transparent 40%),
+        linear-gradient(160deg, #020817, #03152d 60%, #020817);
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 /* ENCABEZADO */
 
 header {
     width: 100%;
-    padding: 20px 5%;
+    min-height: 82px;
+    padding: 15px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0, 8, 25, 0.85);
-    border-bottom: 1px solid rgba(0, 200, 255, 0.4);
+    gap: 20px;
     flex-wrap: wrap;
-    gap: 15px;
+
+    background: rgba(2, 8, 23, 0.94);
+    border-bottom: 1px solid rgba(0, 200, 255, 0.35);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(15px);
 }
 
 .logo {
     font-size: 30px;
     font-weight: bold;
-    letter-spacing: 4px;
+    letter-spacing: 5px;
     color: var(--azul);
-    text-shadow: 0 0 15px var(--azul);
+    text-shadow: 0 0 18px var(--azul);
+    white-space: nowrap;
 }
 
 nav {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
     flex-wrap: wrap;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: bold;
     transition: 0.3s;
 }
 
@@ -80,29 +85,43 @@ nav a:hover {
 /* PRESENTACIÓN */
 
 .hero {
+    position: relative;
     text-align: center;
-    padding: 75px 20px 45px;
+    padding: 100px 20px 65px;
+    max-width: 1100px;
+    margin: auto;
 }
 
 .hero h1 {
-    font-size: clamp(45px, 9vw, 85px);
-    letter-spacing: 8px;
+    font-size: clamp(55px, 10vw, 105px);
+    letter-spacing: 12px;
     color: white;
     text-shadow:
-        0 0 10px #00c8ff,
-        0 0 30px #008cff;
+        0 0 12px var(--azul),
+        0 0 35px #008cff;
 }
 
 .eslogan {
-    color: var(--azul-claro);
-    letter-spacing: 5px;
-    font-size: 15px;
+    color: var(--cian);
+    letter-spacing: clamp(3px, 1vw, 7px);
+    font-size: clamp(12px, 2vw, 19px);
     margin-top: 12px;
+    font-weight: bold;
+}
+
+.linea {
+    width: 100px;
+    height: 3px;
+    margin: 28px auto;
+    background: var(--azul);
+    box-shadow: 0 0 15px var(--azul);
+    border-radius: 10px;
 }
 
 .hero h2 {
-    margin-top: 45px;
-    font-size: clamp(25px, 5vw, 38px);
+    font-size: clamp(25px, 5vw, 42px);
+    margin-top: 25px;
+    line-height: 1.3;
 }
 
 .hero h2 span {
@@ -110,20 +129,40 @@ nav a:hover {
 }
 
 .hero p {
-    max-width: 700px;
-    margin: 20px auto;
-    line-height: 1.8;
+    max-width: 720px;
+    margin: 22px auto 0;
+    line-height: 1.9;
     color: #d8eaff;
-    font-size: 16px;
+    font-size: 17px;
+}
+
+/* BOTÓN PRINCIPAL */
+
+.boton-principal {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 15px 32px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #007bff, #00cfff);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.3);
+    transition: 0.3s;
+}
+
+.boton-principal:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px var(--azul);
 }
 
 /* TÍTULO DE MÓDULOS */
 
 .titulo-modulos {
     text-align: center;
-    margin: 35px 15px;
-    color: var(--azul-claro);
-    font-size: 23px;
+    margin: 35px 15px 15px;
+    color: var(--cian);
+    font-size: clamp(20px, 4vw, 28px);
     letter-spacing: 4px;
     text-shadow: 0 0 15px var(--azul);
 }
@@ -132,77 +171,97 @@ nav a:hover {
 
 .modulos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 22px;
-    padding: 20px 5% 60px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 35px 6% 85px;
     max-width: 1500px;
     margin: auto;
 }
 
 .tarjeta {
-    background: rgba(0, 15, 40, 0.88);
-    border: 1px solid rgba(0, 200, 255, 0.65);
-    border-radius: 18px;
-    padding: 30px 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    min-height: 245px;
-    transition: 0.35s;
-    box-shadow: 0 0 15px rgba(0, 150, 255, 0.15);
+
+    min-height: 290px;
+    padding: 32px 22px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(5, 35, 70, 0.95),
+        rgba(2, 12, 32, 0.96)
+    );
+
+    border: 1px solid rgba(0, 200, 255, 0.55);
+    border-radius: 20px;
+
+    box-shadow: 0 0 20px rgba(0, 150, 255, 0.10);
+    transition: transform 0.35s, box-shadow 0.35s;
 }
 
 .tarjeta:hover {
     transform: translateY(-9px);
-    border-color: white;
-    box-shadow: 0 0 30px rgba(0, 200, 255, 0.5);
+    border-color: var(--cian);
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.35);
 }
 
 .icono {
-    font-size: 45px;
-    margin-bottom: 18px;
+    font-size: 48px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px rgba(0, 200, 255, 0.4));
 }
 
 .tarjeta h3 {
-    color: var(--azul-claro);
+    color: var(--cian);
     font-size: 21px;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
 }
 
 .tarjeta p {
     color: #d4e5f5;
     font-size: 14px;
-    line-height: 1.7;
-    min-height: 65px;
+    line-height: 1.8;
+    flex-grow: 1;
 }
 
 /* BOTONES */
 
 .boton {
     display: inline-block;
-    margin-top: 18px;
-    padding: 11px 23px;
+    margin-top: 22px;
+    padding: 12px 27px;
+
     background: linear-gradient(90deg, #007bff, #00cfff);
     color: white;
+
     text-decoration: none;
-    border-radius: 25px;
     border: none;
+    border-radius: 30px;
+
     font-weight: bold;
+    font-size: 14px;
     cursor: pointer;
+
     transition: 0.3s;
 }
 
 .boton:hover {
-    box-shadow: 0 0 20px var(--azul);
-    transform: scale(1.05);
+    transform: scale(1.06);
+    box-shadow: 0 0 22px var(--azul);
 }
 
-/* VENTANA DE MÓDULOS */
+/* VENTANA EMERGENTE */
 
 .modal {
     display: none;
     position: fixed;
-    z-index: 1000;
     inset: 0;
-    background: rgba(0, 3, 15, 0.94);
+    z-index: 1000;
+
+    background: rgba(0, 3, 15, 0.93);
+
     justify-content: center;
     align-items: center;
     padding: 20px;
@@ -211,12 +270,16 @@ nav a:hover {
 .modal-contenido {
     width: 100%;
     max-width: 500px;
-    padding: 35px;
+    padding: 40px 28px;
     text-align: center;
-    background: #07162d;
+
+    background: linear-gradient(145deg, #0a2342, #041126);
     border: 1px solid var(--azul);
-    border-radius: 20px;
-    box-shadow: 0 0 35px rgba(0, 200, 255, 0.4);
+    border-radius: 22px;
+
+    box-shadow: 0 0 40px rgba(0, 200, 255, 0.35);
+
+    animation: aparecer 0.3s ease;
 }
 
 .modal-contenido h2 {
@@ -225,239 +288,339 @@ nav a:hover {
 }
 
 .modal-contenido p {
-    line-height: 1.7;
+    line-height: 1.8;
     color: #d4e5f5;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ASISTENTE NEXUS */
+
+.asistente {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 500;
+}
+
+.asistente-boton {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 1px solid var(--azul);
+    background: #061a35;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
+    transition: 0.3s;
+}
+
+.asistente-boton:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px var(--azul);
+}
+
+.asistente-panel {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 72px;
+    width: min(300px, calc(100vw - 40px));
+
+    padding: 22px;
+    background: #071a35;
+    border: 1px solid var(--azul);
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(0, 200, 255, 0.3);
+}
+
+.asistente-panel h3 {
+    color: var(--azul);
+    margin-bottom: 12px;
+}
+
+.asistente-panel p {
+    color: #d4e5f5;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 /* PIE DE PÁGINA */
 
 footer {
     text-align: center;
-    padding: 30px 15px;
-    background: rgba(0, 5, 20, 0.9);
-    border-top: 1px solid rgba(0, 200, 255, 0.4);
+    padding: 35px 15px;
+    background: rgba(0, 5, 20, 0.85);
+    border-top: 1px solid rgba(0, 200, 255, 0.35);
     color: #9bbbd0;
     font-size: 13px;
+    line-height: 1.8;
 }
 
 footer span {
     color: var(--azul);
+    font-weight: bold;
 }
 
-/* RESPONSIVE */
+/* TABLETS */
+
+@media (max-width: 850px) {
+
+    header {
+        justify-content: center;
+        padding: 18px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+}
+
+/* TELÉFONOS */
 
 @media (max-width: 600px) {
 
     header {
-        justify-content: center;
+        position: relative;
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 27px;
     }
 
     nav {
-        justify-content: center;
-        gap: 13px;
+        gap: 14px 18px;
     }
 
     nav a {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .hero {
-        padding-top: 55px;
+        padding: 70px 20px 45px;
+    }
+
+    .hero h1 {
+        letter-spacing: 7px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .titulo-modulos {
+        letter-spacing: 2px;
+        line-height: 1.5;
     }
 
     .modulos {
         grid-template-columns: 1fr;
-        padding-left: 7%;
-        padding-right: 7%;
+        padding: 25px 7% 80px;
+        gap: 20px;
+    }
+
+    .tarjeta {
+        min-height: 270px;
+    }
+
+    .asistente {
+        right: 14px;
+        bottom: 14px;
     }
 
 }
 
-</style>
-</head>
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 
-<body>
+</style></head><body><!-- ENCABEZADO --><header><div class="logo">✦ NEXUS</div>
 
-<header>
+<nav>
+    <a href="#inicio">⌂ Inicio</a>
+    <a href="#ai">NEXUS AI</a>
+    <a href="#social">SOCIAL</a>
+    <a href="#work">WORK</a>
+    <a href="#learn">LEARN</a>
+    <a href="#world">WORLD</a>
+</nav>
 
-    <div class="logo">✦ NEXUS</div>
+</header><!-- PRESENTACIÓN --><section class="hero" id="inicio"><h1>NEXUS</h1>
 
-    <nav>
-        <a href="#inicio">⌂ Inicio</a>
-        <a href="#modulos">NEXUS AI</a>
-        <a href="#modulos">SOCIAL</a>
-        <a href="#modulos">WORK</a>
-        <a href="#modulos">LEARN</a>
-        <a href="#modulos">WORLD</a>
-    </nav>
+<div class="eslogan">
+    EL FUTURO ESTÁ CONECTADO
+</div>
 
-</header>
+<div class="linea"></div>
 
-<section class="hero" id="inicio">
-
-    <h1>NEXUS</h1>
-
-    <div class="eslogan">
-        EL FUTURO ESTÁ CONECTADO
-    </div>
-
-    <h2>
-        Bienvenido al universo <span>NEXUS</span>
-    </h2>
-
-    <p>
-        Un espacio donde la inteligencia, la tecnología,
-        el conocimiento y las oportunidades se unen
-        para construir un nuevo futuro.
-    </p>
-
-</section>
-
-<h2 class="titulo-modulos" id="modulos">
-    EXPLORA NUESTRO UNIVERSO
+<h2>
+    Bienvenido al universo <span>NEXUS</span>
 </h2>
 
-<section class="modulos">
+<p>
+    Un espacio donde la inteligencia, la tecnología,
+    el conocimiento y las oportunidades se unen
+    para construir un nuevo futuro.
+</p>
 
-    <div class="tarjeta">
+<a href="#modulos" class="boton-principal">
+    EXPLORAR NEXUS ↓
+</a>
 
-        <div class="icono">🤖</div>
+</section><!-- MÓDULOS --><h2 class="titulo-modulos" id="modulos">
+    EXPLORA NUESTRO UNIVERSO
+</h2><section class="modulos"><article class="tarjeta" id="ai">
 
-        <h3>NEXUS AI</h3>
+    <div class="icono">🤖</div>
 
-        <p>
-            Inteligencia artificial,
-            asistencia y nuevas
-            posibilidades.
-        </p>
+    <h3>NEXUS AI</h3>
 
-        <button class="boton"
-        onclick="openModule('NEXUS AI')">
-            Explorar →
-        </button>
+    <p>
+        Inteligencia artificial, asistencia
+        y nuevas posibilidades.
+    </p>
 
-    </div>
+    <button class="boton" onclick="openModule('NEXUS AI')">
+        Explorar →
+    </button>
 
-    <div class="tarjeta">
+</article>
 
-        <div class="icono">🌐</div>
+<article class="tarjeta" id="social">
 
-        <h3>NEXUS SOCIAL</h3>
+    <div class="icono">🌐</div>
 
-        <p>
-            Conecta personas,
-            comparte ideas y
-            crea comunidades.
-        </p>
+    <h3>NEXUS SOCIAL</h3>
 
-        <button class="boton"
-        onclick="openModule('NEXUS SOCIAL')">
-            Explorar →
-        </button>
+    <p>
+        Conecta personas, comparte ideas
+        y crea comunidades.
+    </p>
 
-    </div>
+    <button class="boton" onclick="openModule('NEXUS SOCIAL')">
+        Explorar →
+    </button>
 
-    <div class="tarjeta">
+</article>
 
-        <div class="icono">🤝</div>
+<article class="tarjeta" id="work">
 
-        <h3>NEXUS WORK</h3>
+    <div class="icono">🤝</div>
 
-        <p>
-            Trabajo, proyectos
-            y oportunidades
-            profesionales.
-        </p>
+    <h3>NEXUS WORK</h3>
 
-        <button class="boton"
-        onclick="openModule('NEXUS WORK')">
-            Explorar →
-        </button>
+    <p>
+        Trabajo, proyectos y oportunidades
+        profesionales.
+    </p>
 
-    </div>
+    <button class="boton" onclick="openModule('NEXUS WORK')">
+        Explorar →
+    </button>
 
-    <div class="tarjeta">
+</article>
 
-        <div class="icono">📚</div>
+<article class="tarjeta" id="learn">
 
-        <h3>NEXUS LEARN</h3>
+    <div class="icono">📚</div>
 
-        <p>
-            Aprendizaje,
-            formación y
-            desarrollo personal.
-        </p>
+    <h3>NEXUS LEARN</h3>
 
-        <button class="boton"
-        onclick="openModule('NEXUS LEARN')">
-            Explorar →
-        </button>
+    <p>
+        Aprendizaje, formación y
+        desarrollo personal.
+    </p>
 
-    </div>
+    <button class="boton" onclick="openModule('NEXUS LEARN')">
+        Explorar →
+    </button>
 
-    <div class="tarjeta">
+</article>
 
-        <div class="icono">🌍</div>
+<article class="tarjeta" id="world">
 
-        <h3>NEXUS WORLD</h3>
+    <div class="icono">🌍</div>
 
-        <p>
-            Información,
-            conexión global
-            y descubrimiento.
-        </p>
+    <h3>NEXUS WORLD</h3>
 
-        <button class="boton"
-        onclick="openModule('NEXUS WORLD')">
-            Explorar →
-        </button>
+    <p>
+        Información, conexión global
+        y descubrimiento.
+    </p>
 
-    </div>
+    <button class="boton" onclick="openModule('NEXUS WORLD')">
+        Explorar →
+    </button>
 
-</section>
+</article>
 
-<!-- VENTANA EMERGENTE -->
+</section><!-- VENTANA EMERGENTE --><div class="modal" id="modal" role="dialog"
+     aria-modal="true" aria-labelledby="modalTitulo"><div class="modal-contenido">
 
-<div class="modal" id="modal">
+    <h2 id="modalTitulo">NEXUS</h2>
 
-    <div class="modal-contenido">
+    <p id="modalTexto">
+        Bienvenido a NEXUS.
+    </p>
 
-        <h2 id="modalTitulo">NEXUS</h2>
-
-        <p id="modalTexto">
-            Bienvenido a NEXUS.
-        </p>
-
-        <button class="boton" onclick="closeModule()">
-            Volver
-        </button>
-
-    </div>
+    <button class="boton" onclick="closeModule()">
+        Volver
+    </button>
 
 </div>
 
-<footer>
+</div><!-- ASISTENTE --><div class="asistente"><div class="asistente-panel" id="asistentePanel">
+
+    <h3>🤖 NEXUS AI</h3>
 
     <p>
-        © 2026 <span>NEXUS</span> |
-        EL FUTURO ESTÁ CONECTADO
+        ¡Bienvenido! Soy el asistente de NEXUS.
+        Estamos preparando nuevas herramientas
+        para conectar inteligencia y oportunidades.
     </p>
 
-    <p style="margin-top:10px;">
-        Inteligencia • Tecnología • Conocimiento • Oportunidades
-    </p>
+</div>
 
-</footer>
+<button class="asistente-boton"
+        onclick="toggleAssistant()"
+        aria-label="Abrir asistente NEXUS">
+    🤖
+</button>
 
-<script>
+</div><!-- PIE DE PÁGINA --><footer><p>
+    © 2026 <span>NEXUS</span> |
+    EL FUTURO ESTÁ CONECTADO
+</p>
+
+<p style="margin-top:10px;">
+    Inteligencia • Tecnología • Conocimiento • Oportunidades
+</p>
+
+</footer><script>
 
 function openModule(nombre) {
 
     document.getElementById("modalTitulo").textContent = nombre;
 
     document.getElementById("modalTexto").textContent =
-    "Bienvenido a " + nombre +
-    ". Estamos construyendo nuevas experiencias, herramientas y oportunidades para ti.";
+        "Bienvenido a " + nombre +
+        ". Estamos construyendo nuevas experiencias, herramientas y oportunidades para ti.";
 
     document.getElementById("modal").style.display = "flex";
 
@@ -477,7 +640,23 @@ document.getElementById("modal").addEventListener("click", function(e) {
 
 });
 
-</script>
+document.addEventListener("keydown", function(e) {
 
-</body>
+    if (e.key === "Escape") {
+        closeModule();
+        document.getElementById("asistentePanel").style.display = "none";
+    }
+
+});
+
+function toggleAssistant() {
+
+    const panel = document.getElementById("asistentePanel");
+
+    panel.style.display =
+        panel.style.display === "block" ? "none" : "block";
+
+}
+
+</script></body>
 </html>
