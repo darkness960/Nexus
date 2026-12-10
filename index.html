@@ -1,13 +1,21 @@
-<!DOCTYPE html><html lang="es">
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NEXUS | El futuro está conectado</title>
-<meta name="description" content="NEXUS: inteligencia, tecnología, aprendizaje y oportunidades en un universo conectado."><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXUS | Un universo de posibilidades</title>
+
+<meta name="description" content="NEXUS: inteligencia artificial, conexiones, trabajo, aprendizaje y exploración global.">
+
+<style>
+
 :root {
-    --azul: #00c8ff;
-    --cian: #69e5ff;
-    --fondo: #020817;
-    --blanco: #ffffff;
+    --bg: #020817;
+    --blue: #008cff;
+    --cyan: #00e5ff;
+    --white: #ffffff;
+    --glass: rgba(4, 23, 49, .82);
 }
 
 * {
@@ -22,616 +30,195 @@ html {
 }
 
 body {
-    min-height: 100vh;
+    background: var(--bg);
+    color: white;
     font-family: Arial, sans-serif;
-    color: var(--blanco);
+    overflow-x: hidden;
+}
+
+/* FONDO */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
 
     background:
-        linear-gradient(
-            rgba(2, 8, 23, 0.58),
-            rgba(2, 8, 23, 0.78)
-        ),
-        url("nexus-fondo.png") center center / cover fixed no-repeat;
-
-    background-color: var(--fondo);
+    radial-gradient(circle at 50% 35%,
+    rgba(0, 89, 180, .22),
+    transparent 45%),
+    linear-gradient(180deg,#020817,#03152c,#020817);
 }
 
 /* ENCABEZADO */
 
 header {
-    width: 100%;
-    min-height: 82px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    min-height: 78px;
     padding: 15px 6%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    flex-wrap: wrap;
 
-    background: rgba(2, 8, 23, 0.88);
-    border-bottom: 1px solid rgba(0, 200, 255, 0.4);
+    background: rgba(2,8,23,.88);
+    backdrop-filter: blur(18px);
 
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0,210,255,.35);
 }
 
 .logo {
-    font-size: 30px;
+    font-size: 28px;
     font-weight: bold;
     letter-spacing: 5px;
-    color: var(--azul);
-    text-shadow: 0 0 18px var(--azul);
-    white-space: nowrap;
+    color: var(--cyan);
+    text-shadow: 0 0 20px var(--blue);
 }
 
 nav {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
+    gap: 24px;
     flex-wrap: wrap;
 }
 
 nav a {
-    color: white;
     text-decoration: none;
-    font-size: 14px;
+    color: white;
+    font-size: 12px;
     font-weight: bold;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 nav a:hover {
-    color: var(--azul);
-    text-shadow: 0 0 12px var(--azul);
+    color: var(--cyan);
+    text-shadow: 0 0 12px var(--cyan);
 }
 
-/* PRESENTACIÓN */
+/* PORTADA */
 
 .hero {
     position: relative;
+    min-height: 590px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    padding: 110px 20px 75px;
-    max-width: 1100px;
-    margin: auto;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* PLANETA */
+
+.planeta {
+    position: absolute;
+    left: -110px;
+    top: 90px;
+
+    width: 390px;
+    height: 390px;
+
+    border-radius: 50%;
+
+    background:
+    radial-gradient(circle at 35% 30%,
+    #74dfff,
+    #1263a5 30%,
+    #061d49 65%,
+    #010817 80%);
+
+    box-shadow:
+    0 0 60px rgba(0,140,255,.35),
+    inset -35px -20px 65px #000;
+
+    animation: flotar 8s ease-in-out infinite;
+    z-index: -1;
+}
+
+.planeta::after {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    border: 2px solid rgba(0,200,255,.35);
+    border-radius: 50%;
+    transform: rotate(-20deg) scaleY(.35);
+    box-shadow: 0 0 20px var(--blue);
+}
+
+/* CIUDAD FUTURISTA */
+
+.ciudad {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 45%;
+    height: 85%;
+
+    background:
+    linear-gradient(0deg,#020817 0%,transparent 80%),
+    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85")
+    center / cover;
+
+    opacity: .55;
+    mask-image: linear-gradient(to left,black,transparent);
+    z-index: -1;
+}
+
+/* CONTENIDO CENTRAL */
+
+.hero-contenido {
+    position: relative;
+    z-index: 2;
+    padding: 60px 20px;
 }
 
 .hero h1 {
-    font-size: clamp(55px, 10vw, 105px);
-    letter-spacing: 12px;
+    font-size: clamp(65px,12vw,125px);
+    letter-spacing: 16px;
+
     color: white;
+
     text-shadow:
-        0 0 12px var(--azul),
-        0 0 35px #008cff;
+    0 0 15px var(--cyan),
+    0 0 45px #007bff,
+    0 0 90px #005eff;
 }
 
 .eslogan {
-    color: var(--cian);
-    letter-spacing: clamp(3px, 1vw, 7px);
-    font-size: clamp(12px, 2vw, 19px);
     margin-top: 12px;
-    font-weight: bold;
+    font-size: clamp(12px,2vw,18px);
+    letter-spacing: 6px;
+    color: var(--cyan);
 }
 
 .linea {
-    width: 100px;
+    width: 110px;
     height: 3px;
+    background: var(--cyan);
     margin: 28px auto;
-    background: var(--azul);
-    box-shadow: 0 0 15px var(--azul);
-    border-radius: 10px;
+    box-shadow: 0 0 20px var(--cyan);
 }
 
 .hero h2 {
-    font-size: clamp(25px, 5vw, 42px);
-    margin-top: 25px;
-    line-height: 1.3;
+    font-size: clamp(22px,4vw,38px);
 }
 
 .hero h2 span {
-    color: var(--azul);
+    color: var(--cyan);
 }
 
 .hero p {
-    max-width: 720px;
-    margin: 22px auto 0;
-    line-height: 1.9;
-    color: #e0edff;
-    font-size: 17px;
+    max-width: 620px;
+    margin: 20px auto;
+    line-height: 1.8;
+    color: #d4eaff;
 }
-
-/* BOTÓN PRINCIPAL */
 
 .boton-principal {
     display: inline-block;
-    margin-top: 32px;
-    padding: 15px 32px;
-    border-radius: 30px;
-    background: linear-gradient(90deg, #007bff, #00cfff);
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    box-shadow: 0 0 20px rgba(0, 200, 255, 0.3);
-    transition: 0.3s;
-}
-
-.boton-principal:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 0 30px var(--azul);
-}
-
-/* MÓDULOS */
-
-.titulo-modulos {
-    text-align: center;
-    margin: 35px 15px 15px;
-    color: var(--cian);
-    font-size: clamp(20px, 4vw, 28px);
-    letter-spacing: 4px;
-    text-shadow: 0 0 15px var(--azul);
-}
-
-.modulos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-    padding: 35px 6% 85px;
-    max-width: 1500px;
-    margin: auto;
-}
-
-/* TARJETAS */
-
-.tarjeta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-
-    min-height: 290px;
-    padding: 32px 22px;
-
-    background: linear-gradient(
-        145deg,
-        rgba(5, 35, 70, 0.90),
-        rgba(2, 12, 32, 0.93)
-    );
-
-    border: 1px solid rgba(0, 200, 255, 0.55);
-    border-radius: 20px;
-
-    box-shadow: 0 0 20px rgba(0, 150, 255, 0.10);
-    backdrop-filter: blur(10px);
-
-    transition: transform 0.35s, box-shadow 0.35s;
-}
-
-.tarjeta:hover {
-    transform: translateY(-9px);
-    border-color: var(--cian);
-    box-shadow: 0 0 30px rgba(0, 200, 255, 0.35);
-}
-
-.icono {
-    font-size: 48px;
-    margin-bottom: 20px;
-    filter: drop-shadow(0 0 10px rgba(0, 200, 255, 0.4));
-}
-
-.tarjeta h3 {
-    color: var(--cian);
-    font-size: 21px;
-    margin-bottom: 16px;
-}
-
-.tarjeta p {
-    color: #d4e5f5;
-    font-size: 14px;
-    line-height: 1.8;
-    flex-grow: 1;
-}
-
-/* BOTONES */
-
-.boton {
-    display: inline-block;
-    margin-top: 22px;
-    padding: 12px 27px;
-
-    background: linear-gradient(90deg, #007bff, #00cfff);
-    color: white;
-
-    text-decoration: none;
-    border: none;
-    border-radius: 30px;
-
-    font-weight: bold;
-    font-size: 14px;
-    cursor: pointer;
-
-    transition: 0.3s;
-}
-
-.boton:hover {
-    transform: scale(1.06);
-    box-shadow: 0 0 22px var(--azul);
-}
-
-/* VENTANAS EMERGENTES */
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-
-    background: rgba(0, 3, 15, 0.93);
-
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.modal-contenido {
-    width: 100%;
-    max-width: 500px;
-    padding: 40px 28px;
-    text-align: center;
-
-    background: linear-gradient(145deg, #0a2342, #041126);
-    border: 1px solid var(--azul);
-    border-radius: 22px;
-
-    box-shadow: 0 0 40px rgba(0, 200, 255, 0.35);
-
-    animation: aparecer 0.3s ease;
-}
-
-.modal-contenido h2 {
-    color: var(--azul);
-    margin-bottom: 20px;
-}
-
-.modal-contenido p {
-    line-height: 1.8;
-    color: #d4e5f5;
-}
-
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: scale(0.9);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* ASISTENTE NEXUS */
-
-.asistente {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 500;
-}
-
-.asistente-boton {
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    border: 1px solid var(--azul);
-    background: #061a35;
-    color: white;
-    font-size: 30px;
-    cursor: pointer;
-    box-shadow: 0 0 20px rgba(0, 200, 255, 0.5);
-    transition: 0.3s;
-}
-
-.asistente-boton:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 30px var(--azul);
-}
-
-.asistente-panel {
-    display: none;
-    position: absolute;
-    right: 0;
-    bottom: 72px;
-    width: min(300px, calc(100vw - 40px));
-
-    padding: 22px;
-    background: rgba(7, 26, 53, 0.97);
-    border: 1px solid var(--azul);
-    border-radius: 18px;
-    box-shadow: 0 0 25px rgba(0, 200, 255, 0.3);
-}
-
-.asistente-panel h3 {
-    color: var(--azul);
-    margin-bottom: 12px;
-}
-
-.asistente-panel p {
-    color: #d4e5f5;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* PIE DE PÁGINA */
-
-footer {
-    text-align: center;
-    padding: 35px 15px;
-    background: rgba(0, 5, 20, 0.88);
-    border-top: 1px solid rgba(0, 200, 255, 0.35);
-    color: #9bbbd0;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-footer span {
-    color: var(--azul);
-    font-weight: bold;
-}
-
-/* TABLETS */
-
-@media (max-width: 850px) {
-    header {
-        justify-content: center;
-        padding: 18px;
-    }
-
-    nav {
-        gap: 18px;
-    }
-}
-
-/* TELÉFONOS */
-
-@media (max-width: 600px) {
-    body {
-        background-attachment: scroll;
-        background-position: center center;
-    }
-
-    header {
-        position: relative;
-        gap: 18px;
-    }
-
-    .logo {
-        font-size: 27px;
-    }
-
-    nav {
-        gap: 14px 18px;
-    }
-
-    nav a {
-        font-size: 12px;
-    }
-
-    .hero {
-        padding: 70px 20px 45px;
-    }
-
-    .hero h1 {
-        letter-spacing: 7px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .titulo-modulos {
-        letter-spacing: 2px;
-        line-height: 1.5;
-    }
-
-    .modulos {
-        grid-template-columns: 1fr;
-        padding: 25px 7% 80px;
-        gap: 20px;
-    }
-
-    .tarjeta {
-        min-height: 270px;
-    }
-
-    .asistente {
-        right: 14px;
-        bottom: 14px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-</style></head><body><!-- ENCABEZADO --><header>
-    <div class="logo">✦ NEXUS</div><nav>
-    <a href="#inicio">⌂ Inicio</a>
-    <a href="#ai">NEXUS AI</a>
-    <a href="#social">SOCIAL</a>
-    <a href="#work">WORK</a>
-    <a href="#learn">LEARN</a>
-    <a href="#world">WORLD</a>
-</nav>
-
-</header><!-- PRESENTACIÓN --><section class="hero" id="inicio"><h1>NEXUS</h1>
-
-<div class="eslogan">
-    EL FUTURO ESTÁ CONECTADO
-</div>
-
-<div class="linea"></div>
-
-<h2>
-    Bienvenido al universo <span>NEXUS</span>
-</h2>
-
-<p>
-    Un espacio donde la inteligencia, la tecnología,
-    el conocimiento y las oportunidades se unen
-    para construir un nuevo futuro.
-</p>
-
-<a href="#modulos" class="boton-principal">
-    EXPLORAR NEXUS ↓
-</a>
-
-</section><!-- MÓDULOS --><h2 class="titulo-modulos" id="modulos">
-    EXPLORA NUESTRO UNIVERSO
-</h2><section class="modulos"><article class="tarjeta" id="ai">
-    <div class="icono">🤖</div>
-    <h3>NEXUS AI</h3>
-    <p>
-        Inteligencia artificial, asistencia
-        y nuevas posibilidades.
-    </p>
-    <button class="boton" onclick="openModule('NEXUS AI')">
-        Explorar →
-    </button>
-</article>
-
-<article class="tarjeta" id="social">
-    <div class="icono">🌐</div>
-    <h3>NEXUS SOCIAL</h3>
-    <p>
-        Conecta personas, comparte ideas
-        y crea comunidades.
-    </p>
-    <button class="boton" onclick="openModule('NEXUS SOCIAL')">
-        Explorar →
-    </button>
-</article>
-
-<article class="tarjeta" id="work">
-    <div class="icono">🤝</div>
-    <h3>NEXUS WORK</h3>
-    <p>
-        Trabajo, proyectos y oportunidades
-        profesionales.
-    </p>
-    <button class="boton" onclick="openModule('NEXUS WORK')">
-        Explorar →
-    </button>
-</article>
-
-<article class="tarjeta" id="learn">
-    <div class="icono">📚</div>
-    <h3>NEXUS LEARN</h3>
-    <p>
-        Aprendizaje, formación y
-        desarrollo personal.
-    </p>
-    <button class="boton" onclick="openModule('NEXUS LEARN')">
-        Explorar →
-    </button>
-</article>
-
-<article class="tarjeta" id="world">
-    <div class="icono">🌍</div>
-    <h3>NEXUS WORLD</h3>
-    <p>
-        Información, conexión global
-        y descubrimiento.
-    </p>
-    <button class="boton" onclick="openModule('NEXUS WORLD')">
-        Explorar →
-    </button>
-</article>
-
-</section><!-- VENTANA EMERGENTE --><div class="modal" id="modal"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="modalTitulo"><div class="modal-contenido">
-
-    <h2 id="modalTitulo">NEXUS</h2>
-
-    <p id="modalTexto">
-        Bienvenido a NEXUS.
-    </p>
-
-    <button class="boton" onclick="closeModule()">
-        Volver
-    </button>
-
-</div>
-
-</div><!-- ASISTENTE --><div class="asistente"><div class="asistente-panel" id="asistentePanel">
-    <h3>🤖 NEXUS AI</h3>
-
-    <p>
-        ¡Bienvenido! Soy el asistente de NEXUS.
-        Estamos preparando nuevas herramientas
-        para conectar inteligencia y oportunidades.
-    </p>
-</div>
-
-<button class="asistente-boton"
-        onclick="toggleAssistant()"
-        aria-label="Abrir asistente NEXUS"
-        aria-expanded="false"
-        id="asistenteBoton">
-    🤖
-</button>
-
-</div><!-- PIE DE PÁGINA --><footer>
-    <p>
-        © 2026 <span>NEXUS</span> |
-        EL FUTURO ESTÁ CONECTADO
-    </p><p style="margin-top:10px;">
-    Inteligencia • Tecnología • Conocimiento • Oportunidades
-</p>
-
-</footer><script>
-function openModule(nombre) {
-    document.getElementById("modalTitulo").textContent = nombre;
-
-    document.getElementById("modalTexto").textContent =
-        "Bienvenido a " + nombre +
-        ". Estamos construyendo nuevas experiencias, herramientas y oportunidades para ti.";
-
-    document.getElementById("modal").style.display = "flex";
-}
-
-function closeModule() {
-    document.getElementById("modal").style.display = "none";
-}
-
-document.getElementById("modal").addEventListener("click", function(e) {
-    if (e.target === this) {
-        closeModule();
-    }
-});
-
-function toggleAssistant() {
-    const panel = document.getElementById("asistentePanel");
-    const boton = document.getElementById("asistenteBoton");
-
-    const abierto = panel.style.display === "block";
-
-    panel.style.display = abierto ? "none" : "block";
-    boton.setAttribute("aria-expanded", String(!abierto));
-}
-
-document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") {
-        closeModule();
-
-        document.getElementById("asistentePanel").style.display = "none";
-        document.getElementById("asistenteBoton").setAttribute("aria-expanded", "false");
-    }
-});
-</script></body>
-</html>
+    margin
