@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NEXUS | El futuro está conectado</title><meta name="description" content="NEXUS: inteligencia, tecnología, aprendizaje y oportunidades en un universo conectado."><style>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NEXUS | El futuro está conectado</title>
+<meta name="description" content="NEXUS: inteligencia, tecnología, aprendizaje y oportunidades en un universo conectado."><style>
 :root {
     --azul: #00c8ff;
     --cian: #69e5ff;
@@ -18,19 +18,22 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-margin: 0;
-min-height: 100vh;
-font-family: Arial, sans-serif;
-background:
-linear-gradient(
-rgba(5, 10, 25, 0.68),
-rgba(5, 10, 25, 0.78)
-),
-url("nexus-fondo.png") center center / cover fixed no-repeat;
-color: white;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--blanco);
+
+    background:
+        linear-gradient(
+            rgba(2, 8, 23, 0.58),
+            rgba(2, 8, 23, 0.78)
+        ),
+        url("nexus-fondo.png") center center / cover fixed no-repeat;
+
+    background-color: var(--fondo);
 }
 
 /* ENCABEZADO */
@@ -45,8 +48,8 @@ header {
     gap: 20px;
     flex-wrap: wrap;
 
-    background: rgba(2, 8, 23, 0.94);
-    border-bottom: 1px solid rgba(0, 200, 255, 0.35);
+    background: rgba(2, 8, 23, 0.88);
+    border-bottom: 1px solid rgba(0, 200, 255, 0.4);
 
     position: sticky;
     top: 0;
@@ -89,7 +92,7 @@ nav a:hover {
 .hero {
     position: relative;
     text-align: center;
-    padding: 100px 20px 65px;
+    padding: 110px 20px 75px;
     max-width: 1100px;
     margin: auto;
 }
@@ -134,7 +137,7 @@ nav a:hover {
     max-width: 720px;
     margin: 22px auto 0;
     line-height: 1.9;
-    color: #d8eaff;
+    color: #e0edff;
     font-size: 17px;
 }
 
@@ -158,7 +161,7 @@ nav a:hover {
     box-shadow: 0 0 30px var(--azul);
 }
 
-/* TÍTULO DE MÓDULOS */
+/* MÓDULOS */
 
 .titulo-modulos {
     text-align: center;
@@ -169,8 +172,6 @@ nav a:hover {
     text-shadow: 0 0 15px var(--azul);
 }
 
-/* TARJETAS */
-
 .modulos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -180,8 +181,9 @@ nav a:hover {
     margin: auto;
 }
 
+/* TARJETAS */
+
 .tarjeta {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -192,14 +194,16 @@ nav a:hover {
 
     background: linear-gradient(
         145deg,
-        rgba(5, 35, 70, 0.95),
-        rgba(2, 12, 32, 0.96)
+        rgba(5, 35, 70, 0.90),
+        rgba(2, 12, 32, 0.93)
     );
 
     border: 1px solid rgba(0, 200, 255, 0.55);
     border-radius: 20px;
 
     box-shadow: 0 0 20px rgba(0, 150, 255, 0.10);
+    backdrop-filter: blur(10px);
+
     transition: transform 0.35s, box-shadow 0.35s;
 }
 
@@ -254,7 +258,7 @@ nav a:hover {
     box-shadow: 0 0 22px var(--azul);
 }
 
-/* VENTANA EMERGENTE */
+/* VENTANAS EMERGENTES */
 
 .modal {
     display: none;
@@ -299,6 +303,7 @@ nav a:hover {
         opacity: 0;
         transform: scale(0.9);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -340,7 +345,7 @@ nav a:hover {
     width: min(300px, calc(100vw - 40px));
 
     padding: 22px;
-    background: #071a35;
+    background: rgba(7, 26, 53, 0.97);
     border: 1px solid var(--azul);
     border-radius: 18px;
     box-shadow: 0 0 25px rgba(0, 200, 255, 0.3);
@@ -362,7 +367,7 @@ nav a:hover {
 footer {
     text-align: center;
     padding: 35px 15px;
-    background: rgba(0, 5, 20, 0.85);
+    background: rgba(0, 5, 20, 0.88);
     border-top: 1px solid rgba(0, 200, 255, 0.35);
     color: #9bbbd0;
     font-size: 13px;
@@ -377,7 +382,6 @@ footer span {
 /* TABLETS */
 
 @media (max-width: 850px) {
-
     header {
         justify-content: center;
         padding: 18px;
@@ -386,12 +390,15 @@ footer span {
     nav {
         gap: 18px;
     }
-
 }
 
 /* TELÉFONOS */
 
 @media (max-width: 600px) {
+    body {
+        background-attachment: scroll;
+        background-position: center center;
+    }
 
     header {
         position: relative;
@@ -441,7 +448,6 @@ footer span {
         right: 14px;
         bottom: 14px;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -451,10 +457,8 @@ footer span {
         transition-duration: 0.01ms !important;
     }
 }
-
-</style></head><body><!-- ENCABEZADO --><header><div class="logo">✦ NEXUS</div>
-
-<nav>
+</style></head><body><!-- ENCABEZADO --><header>
+    <div class="logo">✦ NEXUS</div><nav>
     <a href="#inicio">⌂ Inicio</a>
     <a href="#ai">NEXUS AI</a>
     <a href="#social">SOCIAL</a>
@@ -488,92 +492,69 @@ footer span {
 </section><!-- MÓDULOS --><h2 class="titulo-modulos" id="modulos">
     EXPLORA NUESTRO UNIVERSO
 </h2><section class="modulos"><article class="tarjeta" id="ai">
-
     <div class="icono">🤖</div>
-
     <h3>NEXUS AI</h3>
-
     <p>
         Inteligencia artificial, asistencia
         y nuevas posibilidades.
     </p>
-
     <button class="boton" onclick="openModule('NEXUS AI')">
         Explorar →
     </button>
-
 </article>
 
 <article class="tarjeta" id="social">
-
     <div class="icono">🌐</div>
-
     <h3>NEXUS SOCIAL</h3>
-
     <p>
         Conecta personas, comparte ideas
         y crea comunidades.
     </p>
-
     <button class="boton" onclick="openModule('NEXUS SOCIAL')">
         Explorar →
     </button>
-
 </article>
 
 <article class="tarjeta" id="work">
-
     <div class="icono">🤝</div>
-
     <h3>NEXUS WORK</h3>
-
     <p>
         Trabajo, proyectos y oportunidades
         profesionales.
     </p>
-
     <button class="boton" onclick="openModule('NEXUS WORK')">
         Explorar →
     </button>
-
 </article>
 
 <article class="tarjeta" id="learn">
-
     <div class="icono">📚</div>
-
     <h3>NEXUS LEARN</h3>
-
     <p>
         Aprendizaje, formación y
         desarrollo personal.
     </p>
-
     <button class="boton" onclick="openModule('NEXUS LEARN')">
         Explorar →
     </button>
-
 </article>
 
 <article class="tarjeta" id="world">
-
     <div class="icono">🌍</div>
-
     <h3>NEXUS WORLD</h3>
-
     <p>
         Información, conexión global
         y descubrimiento.
     </p>
-
     <button class="boton" onclick="openModule('NEXUS WORLD')">
         Explorar →
     </button>
-
 </article>
 
-</section><!-- VENTANA EMERGENTE --><div class="modal" id="modal" role="dialog"
-     aria-modal="true" aria-labelledby="modalTitulo"><div class="modal-contenido">
+</section><!-- VENTANA EMERGENTE --><div class="modal" id="modal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="modalTitulo"><div class="modal-contenido">
 
     <h2 id="modalTitulo">NEXUS</h2>
 
@@ -588,7 +569,6 @@ footer span {
 </div>
 
 </div><!-- ASISTENTE --><div class="asistente"><div class="asistente-panel" id="asistentePanel">
-
     <h3>🤖 NEXUS AI</h3>
 
     <p>
@@ -596,28 +576,26 @@ footer span {
         Estamos preparando nuevas herramientas
         para conectar inteligencia y oportunidades.
     </p>
-
 </div>
 
 <button class="asistente-boton"
         onclick="toggleAssistant()"
-        aria-label="Abrir asistente NEXUS">
+        aria-label="Abrir asistente NEXUS"
+        aria-expanded="false"
+        id="asistenteBoton">
     🤖
 </button>
 
-</div><!-- PIE DE PÁGINA --><footer><p>
-    © 2026 <span>NEXUS</span> |
-    EL FUTURO ESTÁ CONECTADO
-</p>
-
-<p style="margin-top:10px;">
+</div><!-- PIE DE PÁGINA --><footer>
+    <p>
+        © 2026 <span>NEXUS</span> |
+        EL FUTURO ESTÁ CONECTADO
+    </p><p style="margin-top:10px;">
     Inteligencia • Tecnología • Conocimiento • Oportunidades
 </p>
 
 </footer><script>
-
 function openModule(nombre) {
-
     document.getElementById("modalTitulo").textContent = nombre;
 
     document.getElementById("modalTexto").textContent =
@@ -625,45 +603,35 @@ function openModule(nombre) {
         ". Estamos construyendo nuevas experiencias, herramientas y oportunidades para ti.";
 
     document.getElementById("modal").style.display = "flex";
-
 }
 
 function closeModule() {
-
     document.getElementById("modal").style.display = "none";
-
 }
 
 document.getElementById("modal").addEventListener("click", function(e) {
-
     if (e.target === this) {
         closeModule();
     }
-
 });
+
+function toggleAssistant() {
+    const panel = document.getElementById("asistentePanel");
+    const boton = document.getElementById("asistenteBoton");
+
+    const abierto = panel.style.display === "block";
+
+    panel.style.display = abierto ? "none" : "block";
+    boton.setAttribute("aria-expanded", String(!abierto));
+}
 
 document.addEventListener("keydown", function(e) {
-
     if (e.key === "Escape") {
         closeModule();
+
         document.getElementById("asistentePanel").style.display = "none";
+        document.getElementById("asistenteBoton").setAttribute("aria-expanded", "false");
     }
-
 });
-
-function toggleAssistant() {@media (max-width: 768px) {
-body {
-background-attachment: scroll;
-background-position: center center;
-}
-    }
-
-    const panel = document.getElementById("asistentePanel");
-
-    panel.style.display =
-        panel.style.display === "block" ? "none" : "block";
-
-}
-
 </script></body>
 </html>
