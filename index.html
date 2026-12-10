@@ -9,864 +9,770 @@
 
 <style>
 :root {
-    --cyan: #00eaff;
-    --blue: #087dff;
-    --deep: #02091d;
-    --white: #f5fbff;
+  --night:#020817;
+  --navy:#031638;
+  --blue:#087dff;
+  --cyan:#00eaff;
+  --ice:#eafaff;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--white);
-    background: #02091d;
-    overflow-x: hidden;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ice);
+  background:var(--night);
+  overflow-x:hidden;
+}
+
+button,a {
+  -webkit-tap-highlight-color:transparent;
 }
 
 a {
-    color: inherit;
+  color:inherit;
 }
 
 /* CABECERA */
 
 .site-header {
-    height: 76px;
-    padding: 8px 3%;
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: linear-gradient(180deg, #010719, #020c26);
-    border-bottom: 1px solid #087dff;
-    box-shadow: 0 4px 22px #006eff55;
+  min-height:76px;
+  padding:7px 3.2%;
+  display:flex;
+  align-items:center;
+  gap:25px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:linear-gradient(180deg,rgba(1,7,24,.99),rgba(2,13,39,.97));
+  border-bottom:1px solid #087dff;
+  box-shadow:0 4px 22px #006eff55;
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    white-space: nowrap;
-    min-width: 260px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  white-space:nowrap;
+  flex:none;
 }
 
 .brand-mark {
-    font-size: 56px;
-    font-weight: 1000;
-    font-style: italic;
-    line-height: .8;
-    letter-spacing: -8px;
-    color: #bcefff;
-    text-shadow: 2px 2px 0 #006aff,
-                 4px 4px 0 #002d91,
-                 0 0 20px #00cfff;
-    transform: skew(-12deg);
+  font-size:55px;
+  font-weight:1000;
+  font-style:italic;
+  line-height:.8;
+  letter-spacing:-8px;
+  color:#c9f5ff;
+  text-shadow:2px 2px 0 #087dff,4px 4px 0 #002d91,0 0 22px #00cfff;
+  transform:skew(-12deg);
 }
 
 .brand-name {
-    font-size: 28px;
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: 2px;
-    color: #e9f7ff;
-    text-shadow: 0 0 12px #00aaff;
+  font-size:27px;
+  font-weight:900;
+  font-style:italic;
+  letter-spacing:2px;
+  color:#f2fbff;
+  text-shadow:0 0 13px #00aaff;
 }
 
 .main-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: clamp(10px, 1.8vw, 28px);
-    flex: 1;
-    height: 100%;
+  display:flex;
+  align-items:stretch;
+  justify-content:space-around;
+  gap:clamp(9px,1.5vw,24px);
+  flex:1;
+  height:60px;
 }
 
 .main-nav a {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    font-size: clamp(11px, .95vw, 15px);
-    font-weight: bold;
-    white-space: nowrap;
-    border-bottom: 3px solid transparent;
-    transition: .2s;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  text-decoration:none;
+  white-space:nowrap;
+  font-size:clamp(10px,.95vw,15px);
+  font-weight:800;
+  border-bottom:3px solid transparent;
+  transition:.2s;
 }
 
 .main-nav a:hover,
 .main-nav a.active {
-    color: var(--cyan);
-    border-color: var(--cyan);
-    text-shadow: 0 0 12px var(--cyan);
+  color:var(--cyan);
+  border-color:var(--cyan);
+  text-shadow:0 0 12px var(--cyan);
 }
 
 .nav-icon {
-    font-size: 22px;
-    color: var(--cyan);
-    filter: drop-shadow(0 0 7px #00bfff);
+  font-size:22px;
+  color:var(--cyan);
+  filter:drop-shadow(0 0 7px #00bfff);
 }
 
 .profile-btn {
-    width: 68px;
-    height: 46px;
-    border: 2px solid var(--cyan);
-    border-radius: 28px;
-    background: #041b43;
-    color: var(--cyan);
-    font-size: 25px;
-    box-shadow: 0 0 15px #00bfff66;
-    cursor: pointer;
-    flex: none;
+  width:66px;
+  height:44px;
+  border:2px solid var(--cyan);
+  border-radius:28px;
+  background:#041b43;
+  color:var(--cyan);
+  font-size:24px;
+  box-shadow:0 0 15px #00bfff66;
+  cursor:pointer;
+  flex:none;
 }
 
 /* PORTADA */
 
 .hero {
-    height: 370px;
-    min-height: 370px;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    text-align: center;
-    padding: 18px 20px 25px;
-
-    background: radial-gradient(
-        ellipse at 50% 48%,
-        #0757ae 0%,
-        #031b49 48%,
-        #02091d 100%
-    );
+  min-height:370px;
+  height:clamp(370px,39vw,440px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  text-align:center;
+  padding:17px 18px 24px;
+  background:radial-gradient(ellipse at 50% 48%,#0757ae 0%,#031b49 48%,#02091d 100%);
 }
 
 .hero:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background:
-    linear-gradient(
-        90deg,
-        rgba(0,7,26,.08),
-        rgba(0,8,30,.1) 35%,
-        rgba(0,8,30,.06) 65%,
-        rgba(0,7,26,.08)
-    ),
-    linear-gradient(
-        0deg,
-        #02091d 0%,
-        transparent 23%,
-        transparent 85%,
-        #02091d 100%
-    );
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(0,7,26,.06),rgba(0,8,30,.13) 45%,rgba(0,7,26,.08)),
+    linear-gradient(0deg,#02091d 0%,transparent 22%,transparent 84%,#02091d 100%);
 }
 
-/* PLANETA TIERRA */
+/* PLANETA */
 
 .earth {
-    position: absolute;
-    z-index: -2;
-    left: -75px;
-    top: 12px;
-    width: 460px;
-    height: 460px;
-    border-radius: 50%;
-
-    background-image: url(
-    "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1000&q=90"
-    );
-
-    background-size: cover;
-    background-position: center;
-
-    box-shadow:
-    inset -30px -8px 60px #000b,
-    0 0 38px #008cff88;
+  position:absolute;
+  z-index:-1;
+  left:-95px;
+  top:8px;
+  width:440px;
+  height:440px;
+  border-radius:50%;
+  background-image:url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=1100&q=90");
+  background-size:cover;
+  background-position:center;
+  box-shadow:inset -35px -10px 65px #000c,0 0 42px #008cff99;
 }
 
 .earth:after {
-    content: "";
-    position: absolute;
-    inset: -10px;
-    border-radius: 50%;
-    border: 2px solid #00cfff66;
-    box-shadow: 0 0 24px #00aaff77;
+  content:"";
+  position:absolute;
+  inset:-10px;
+  border-radius:50%;
+  border:2px solid #00cfff66;
+  box-shadow:0 0 24px #00aaff77;
 }
 
 /* CIUDAD FUTURISTA */
 
 .future-city {
-    position: absolute;
-    z-index: -2;
-    right: 0;
-    top: 0;
-    width: 43%;
-    height: 100%;
-
-    background-image:
-    linear-gradient(0deg, #02091d 0%, transparent 35%),
-    linear-gradient(90deg, #03133c22, transparent),
-    url(
-    "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1300&q=90"
-    );
-
-    background-size: cover;
-    background-position: center 48%;
-    filter: saturate(1.5) contrast(1.08);
-    opacity: .88;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 23%);
+  position:absolute;
+  z-index:-2;
+  right:0;
+  top:0;
+  width:48%;
+  height:100%;
+  background-image:
+    linear-gradient(0deg,#02091d 0%,transparent 36%),
+    linear-gradient(90deg,#03133c44,transparent),
+    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1500&q=90");
+  background-size:cover;
+  background-position:center 48%;
+  filter:saturate(1.55) contrast(1.12);
+  opacity:.9;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 22%);
 }
 
-/* TEXTO CENTRAL */
+/* CONTENIDO CENTRAL */
 
 .hero-content {
-    position: relative;
-    z-index: 3;
-    width: min(760px, 70%);
-    margin-left: 7%;
-    text-shadow: 0 2px 8px #001;
+  position:relative;
+  z-index:3;
+  width:min(760px,70%);
+  margin-left:7%;
+  text-shadow:0 2px 8px #001;
 }
 
 .hero h1 {
-    font-size: clamp(66px, 8vw, 112px);
-    font-weight: 1000;
-    font-style: italic;
-    letter-spacing: 8px;
-    line-height: 1.05;
-
-    background: linear-gradient(
-        180deg,
-        #fff 5%,
-        #a9dfff 34%,
-        #fff 48%,
-        #438dce 70%,
-        #fff 83%
-    );
-
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    filter:
-    drop-shadow(0 5px 0 #002b77)
-    drop-shadow(0 0 16px #00aaff);
+  font-size:clamp(68px,8vw,116px);
+  font-weight:1000;
+  font-style:italic;
+  letter-spacing:9px;
+  line-height:1.06;
+  color:#e9faff;
+  background:linear-gradient(180deg,#fff 5%,#a9dfff 34%,#fff 48%,#438dce 70%,#fff 83%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 5px 0 #002b77) drop-shadow(0 0 17px #00aaff);
 }
 
 .tagline {
-    font-size: clamp(15px, 2vw, 24px);
-    font-weight: 900;
-    letter-spacing: 5px;
-    color: var(--cyan);
-    text-shadow: 0 0 12px #00cfff;
-    margin: 1px 0 12px;
+  font-size:clamp(15px,2vw,24px);
+  font-weight:900;
+  letter-spacing:5px;
+  color:var(--cyan);
+  text-shadow:0 0 12px #00cfff;
+  margin:1px 0 12px;
 }
 
 .hero h2 {
-    font-size: clamp(23px, 2.7vw, 38px);
-    font-weight: 800;
-    margin: 10px 0 4px;
+  font-size:clamp(23px,2.7vw,38px);
+  font-weight:800;
+  margin:10px 0 5px;
 }
 
 .hero h2 span {
-    color: var(--cyan);
+  color:var(--cyan);
 }
 
 .hero p {
-    font-size: clamp(13px, 1.3vw, 18px);
-    line-height: 1.45;
-    max-width: 700px;
-    margin: auto;
-    color: #f0f7ff;
+  font-size:clamp(13px,1.3vw,18px);
+  line-height:1.48;
+  max-width:700px;
+  margin:auto;
+  color:#f0f7ff;
+}
+
+.hero-cta {
+  display:inline-block;
+  margin-top:17px;
+  padding:11px 27px;
+  border:1px solid #00eaff;
+  border-radius:28px;
+  background:linear-gradient(100deg,#0066d9,#00bfff);
+  color:#fff;
+  text-decoration:none;
+  font-weight:900;
+  box-shadow:0 0 18px #00bfff99;
+  transition:.2s;
+}
+
+.hero-cta:hover {
+  transform:translateY(-3px);
+  box-shadow:0 0 28px #00eaff;
 }
 
 /* SEPARADOR */
 
 .explore-strip {
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #001b45 13%,
-        #001b45 87%,
-        transparent
-    );
-
-    position: relative;
-    text-align: center;
-    color: var(--cyan);
-    font-size: clamp(18px, 2vw, 27px);
-    font-weight: 900;
-    letter-spacing: 3px;
-    text-shadow: 0 0 12px #00cfff;
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+  background:linear-gradient(90deg,transparent,#001b45 13%,#001b45 87%,transparent);
+  text-align:center;
+  color:var(--cyan);
+  font-size:clamp(18px,2vw,27px);
+  font-weight:900;
+  letter-spacing:3px;
+  text-shadow:0 0 12px #00cfff;
 }
 
 .explore-strip:before,
 .explore-strip:after {
-    content: "";
-    height: 2px;
-    flex: 1;
-    max-width: 28%;
-    background: linear-gradient(90deg, transparent, var(--cyan));
-    box-shadow: 0 0 12px var(--cyan);
+  content:"";
+  height:2px;
+  flex:1;
+  max-width:28%;
+  background:linear-gradient(90deg,transparent,var(--cyan));
+  box-shadow:0 0 12px var(--cyan);
 }
 
 .explore-strip:after {
-    transform: scaleX(-1);
+  transform:scaleX(-1);
 }
 
 /* TARJETAS */
 
 .modules {
-    padding: 4px 3% 12px;
-
-    background: radial-gradient(
-        ellipse at 50% 20%,
-        #06458b 0%,
-        #03173b 50%,
-        #02091d 100%
-    );
+  padding:5px 3% 15px;
+  background:radial-gradient(ellipse at 50% 20%,#06458b 0%,#03173b 50%,#02091d 100%);
 }
 
 .cards {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
-    max-width: 1500px;
-    margin: 0 auto;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:15px;
+  max-width:1500px;
+  margin:0 auto;
 }
 
 .card {
-    position: relative;
-    min-width: 0;
-    overflow: hidden;
-
-    border: 2px solid #00cfff;
-    border-radius: 25px;
-
-    background: linear-gradient(
-        180deg,
-        #063a79,
-        #03112e 82%
-    );
-
-    box-shadow:
-    0 0 10px #00cfff,
-    0 0 24px #007bff99,
-    inset 0 0 18px #00aaff55;
-
-    display: flex;
-    flex-direction: column;
-    transition: transform .25s, box-shadow .25s;
+  min-width:0;
+  overflow:hidden;
+  border:2px solid #00cfff;
+  border-radius:24px;
+  background:linear-gradient(180deg,#063a79,#03112e 82%);
+  box-shadow:0 0 10px #00cfff,0 0 24px #007bff99,inset 0 0 18px #00aaff55;
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s,box-shadow .25s;
 }
 
 .card:hover {
-    transform: translateY(-6px);
-    box-shadow:
-    0 0 15px #5df5ff,
-    0 0 35px #007bff;
+  transform:translateY(-6px);
+  box-shadow:0 0 15px #5df5ff,0 0 35px #007bff;
 }
 
-/* IMÁGENES DE LAS CINCO TARJETAS */
-
 .card-image {
-    height: 150px;
-    flex: none;
-    background-size: cover;
-    background-position: center;
-    position: relative;
+  height:clamp(120px,12vw,175px);
+  flex:none;
+  background-size:cover;
+  background-position:center;
+  position:relative;
 }
 
 .card-image:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background:
-    linear-gradient(0deg, #03112e 0%, transparent 65%),
-    linear-gradient(90deg, #003d8a22, #00bfff22);
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#03112e 0%,transparent 65%),linear-gradient(90deg,#003d8a22,#00bfff22);
 }
 
+/* IMÁGENES DE LOS MÓDULOS */
+
 .ai-image {
-    background-image: url(
-    "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=850&q=90"
-    );
+  background-image:url("https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=90");
 }
 
 .social-image {
-    background-image: url(
-    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=850&q=90"
-    );
+  background-image:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=90");
 }
 
 .work-image {
-    background-image: url(
-    "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=850&q=90"
-    );
+  background-image:url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=90");
 }
 
 .learn-image {
-    background-image: url(
-    "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=850&q=90"
-    );
+  background-image:url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=90");
 }
 
 .world-image {
-    background-image: url(
-    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=850&q=90"
-    );
+  background-image:url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=90");
 }
 
-/* CONTENIDO TARJETAS */
-
 .card-body {
-    min-height: 150px;
-    padding: 4px 12px 12px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    flex: 1;
+  min-height:155px;
+  padding:5px 12px 13px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  flex:1;
 }
 
 .card h3 {
-    font-size: clamp(16px, 1.6vw, 24px);
-    font-weight: 900;
-    margin: 0 0 7px;
-    text-shadow: 0 0 10px #00bfff;
+  font-size:clamp(16px,1.55vw,23px);
+  font-weight:900;
+  margin:0 0 8px;
+  text-shadow:0 0 10px #00bfff;
 }
 
 .card p {
-    font-size: clamp(12px, 1.1vw, 16px);
-    line-height: 1.28;
-    color: #f3f8ff;
-    max-width: 230px;
-    flex: 1;
+  font-size:clamp(12px,1.08vw,16px);
+  line-height:1.35;
+  color:#f3f8ff;
+  max-width:230px;
+  flex:1;
 }
 
-/* BOTONES */
-
 .card-button {
-    margin-top: 9px;
-    min-width: 75%;
-    padding: 9px 12px;
-
-    border: 1px solid #00eaff;
-    border-radius: 25px;
-
-    background: linear-gradient(
-        100deg,
-        #0066d9,
-        #00bfff
-    );
-
-    color: white;
-    font-size: clamp(12px, 1vw, 15px);
-    font-weight: 800;
-    cursor: pointer;
-
-    box-shadow: 0 0 13px #00bfff99;
-    transition: .2s;
+  margin-top:11px;
+  min-width:78%;
+  padding:9px 12px;
+  border:1px solid #00eaff;
+  border-radius:25px;
+  background:linear-gradient(100deg,#0066d9,#00bfff);
+  color:#fff;
+  font-size:clamp(12px,1vw,15px);
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 0 13px #00bfff99;
+  transition:.2s;
 }
 
 .card-button:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 23px #00eaff;
+  transform:scale(1.04);
+  box-shadow:0 0 23px #00eaff;
 }
 
 .card-button span {
-    font-size: 18px;
-    margin-right: 6px;
+  font-size:18px;
+  margin-right:6px;
 }
 
 /* PIE DE PÁGINA */
 
 .footer {
-    min-height: 70px;
-    padding: 12px 2%;
-
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 12px;
-
-    background: linear-gradient(
-        180deg,
-        #031b48,
-        #01091e
-    );
-
-    border-top: 2px solid #00bfff;
-    box-shadow: 0 -5px 20px #007bff66;
-    color: white;
+  min-height:70px;
+  padding:12px 2%;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:12px;
+  background:linear-gradient(180deg,#031b48,#01091e);
+  border-top:2px solid #00bfff;
+  box-shadow:0 -5px 20px #007bff66;
+  color:#fff;
 }
 
 .footer-side {
-    font-size: 14px;
-    font-style: italic;
-    color: #dceeff;
+  font-size:14px;
+  font-style:italic;
+  color:#dceeff;
 }
 
 .footer-side:last-child {
-    text-align: right;
+  text-align:right;
 }
 
 .footer-main {
-    padding: 8px 28px;
-    border: 2px solid #00cfff;
-
-    clip-path: polygon(
-        0 0,
-        94% 0,
-        100% 50%,
-        94% 100%,
-        0 100%,
-        5% 50%
-    );
-
-    background: #031b49;
-    color: var(--cyan);
-    font-weight: 900;
-    font-size: clamp(12px, 1.5vw, 20px);
-    letter-spacing: 2px;
-    text-align: center;
-    text-shadow: 0 0 12px #00cfff;
-    white-space: nowrap;
+  padding:8px 28px;
+  border:2px solid #00cfff;
+  clip-path:polygon(0 0,94% 0,100% 50%,94% 100%,0 100%,5% 50%);
+  background:#031b49;
+  color:var(--cyan);
+  font-weight:900;
+  font-size:clamp(12px,1.5vw,20px);
+  letter-spacing:2px;
+  text-align:center;
+  text-shadow:0 0 12px #00cfff;
+  white-space:nowrap;
 }
 
 .footer-arrows {
-    color: var(--cyan);
-    font-size: 28px;
-    letter-spacing: -9px;
-    margin-left: 8px;
+  color:var(--cyan);
+  font-size:28px;
+  letter-spacing:-9px;
+  margin-left:8px;
 }
 
-/* VENTANAS INTERACTIVAS */
+/* VENTANAS EMERGENTES */
 
 .modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #000d;
-    padding: 20px;
-    align-items: center;
-    justify-content: center;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#000d;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
 }
 
 .modal.open {
-    display: flex;
+  display:flex;
 }
 
 .modal-box {
-    width: min(480px, 100%);
-    padding: 30px;
-    text-align: center;
-
-    border: 2px solid var(--cyan);
-    border-radius: 20px;
-
-    background: linear-gradient(
-        145deg,
-        #07346a,
-        #020d25
-    );
-
-    box-shadow: 0 0 35px #00bfff99;
+  width:min(480px,100%);
+  padding:30px;
+  text-align:center;
+  border:2px solid var(--cyan);
+  border-radius:20px;
+  background:linear-gradient(145deg,#07346a,#020d25);
+  box-shadow:0 0 35px #00bfff99;
 }
 
 .modal-box h2 {
-    color: var(--cyan);
-    margin-bottom: 15px;
+  color:var(--cyan);
+  margin-bottom:15px;
 }
 
 .modal-box p {
-    line-height: 1.7;
-    color: #e3f4ff;
+  line-height:1.7;
+  color:#e3f4ff;
 }
 
 .modal-close {
-    margin-top: 20px;
-    padding: 10px 25px;
-    border: 0;
-    border-radius: 24px;
-
-    background: linear-gradient(
-        90deg,
-        #0068df,
-        #00c8ef
-    );
-
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
+  margin-top:20px;
+  padding:11px 27px;
+  border:0;
+  border-radius:24px;
+  background:linear-gradient(90deg,#0068df,#00c8ef);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
 }
 
 /* TABLET */
 
 @media(max-width:1050px) {
-    .site-header {
-        gap: 12px;
-    }
+  .site-header {
+    gap:12px;
+  }
 
-    .brand {
-        min-width: auto;
-    }
+  .brand-mark {
+    font-size:45px;
+  }
 
-    .brand-mark {
-        font-size: 45px;
-    }
+  .brand-name {
+    font-size:22px;
+  }
 
-    .brand-name {
-        font-size: 22px;
-    }
+  .main-nav {
+    gap:9px;
+  }
 
-    .main-nav {
-        gap: 10px;
-    }
+  .main-nav a {
+    font-size:10px;
+  }
 
-    .main-nav a {
-        font-size: 10px;
-    }
+  .cards {
+    gap:10px;
+  }
 
-    .cards {
-        gap: 10px;
-    }
-
-    .card-image {
-        height: 125px;
-    }
-
-    .card-body {
-        padding: 4px 8px 10px;
-    }
+  .card-body {
+    padding-left:8px;
+    padding-right:8px;
+  }
 }
 
-/* TELÉFONOS ANDROID */
+/* TELÉFONOS */
 
 @media(max-width:760px) {
+  .site-header {
+    height:auto;
+    min-height:105px;
+    position:relative;
+    flex-wrap:wrap;
+    justify-content:center;
+    padding:10px 7px 7px;
+    gap:8px;
+  }
 
-    .site-header {
-        height: auto;
-        min-height: 105px;
-        position: relative;
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 10px 8px 8px;
-        gap: 9px;
-    }
+  .brand {
+    width:100%;
+    justify-content:center;
+  }
 
-    .brand {
-        width: 100%;
-        justify-content: center;
-    }
+  .brand-mark {
+    font-size:41px;
+  }
 
-    .brand-mark {
-        font-size: 40px;
-    }
+  .brand-name {
+    font-size:23px;
+  }
 
-    .brand-name {
-        font-size: 22px;
-    }
+  .main-nav {
+    width:100%;
+    order:2;
+    height:53px;
+    gap:0;
+    justify-content:space-around;
+  }
 
-    .main-nav {
-        width: 100%;
-        order: 2;
-        gap: 0;
-        justify-content: space-around;
-    }
+  .main-nav a {
+    font-size:clamp(8px,2.1vw,10px);
+    gap:3px;
+    flex-direction:column;
+    justify-content:center;
+    padding:3px 1px;
+  }
 
-    .main-nav a {
-        font-size: 9px;
-        gap: 3px;
-        flex-direction: column;
-        padding: 4px 1px;
-    }
+  .nav-icon {
+    font-size:18px;
+  }
 
-    .nav-icon {
-        font-size: 17px;
-    }
+  .profile-btn {
+    display:none;
+  }
 
-    .profile-btn {
-        display: none;
-    }
+  .hero {
+    height:auto;
+    min-height:590px;
+    padding:34px 14px 48px;
+    align-items:center;
+  }
 
-    .hero {
-        height: auto;
-        min-height: 500px;
-        padding: 28px 12px 35px;
-        align-items: center;
-    }
+  .earth {
+    width:260px;
+    height:260px;
+    left:-145px;
+    top:72px;
+    opacity:.78;
+  }
 
-    .earth {
-        width: 245px;
-        height: 245px;
-        left: -105px;
-        top: 50px;
-        opacity: .85;
-    }
+  .future-city {
+    width:100%;
+    height:100%;
+    opacity:.54;
+    background-position:58% center;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 35%);
+  }
 
-    .future-city {
-        width: 76%;
-        height: 88%;
-        opacity: .62;
-        background-position: 58% center;
-        mask-image: linear-gradient(90deg, transparent, #000 30%);
-    }
+  .hero:before {
+    background:linear-gradient(180deg,rgba(2,8,23,.12),rgba(2,8,23,.22) 50%,#02091d 100%);
+  }
 
-    .hero-content {
-        width: 100%;
-        margin: 0;
-        padding: 25px 5px;
-    }
+  .hero-content {
+    width:100%;
+    margin:0;
+    padding:40px 4px 20px;
+  }
 
-    .hero h1 {
-        font-size: clamp(55px, 15vw, 90px);
-        letter-spacing: 5px;
-    }
+  .hero h1 {
+    font-size:clamp(58px,15vw,88px);
+    letter-spacing:5px;
+  }
 
-    .tagline {
-        font-size: 12px;
-        letter-spacing: 2px;
-    }
+  .tagline {
+    font-size:clamp(11px,3vw,14px);
+    letter-spacing:2.5px;
+    margin:7px 0 23px;
+  }
 
-    .hero h2 {
-        font-size: 23px;
-    }
+  .hero h2 {
+    font-size:clamp(22px,6vw,28px);
+    line-height:1.25;
+    margin:22px 0 12px;
+  }
 
-    .hero p {
-        font-size: 14px;
-        max-width: 460px;
-    }
+  .hero p {
+    font-size:15px;
+    line-height:1.65;
+    max-width:480px;
+  }
 
-    .explore-strip {
-        font-size: 16px;
-        letter-spacing: 1px;
-        height: 42px;
-        gap: 8px;
-    }
+  .hero-cta {
+    margin-top:23px;
+    padding:13px 24px;
+  }
 
-    .cards {
-        grid-template-columns: 1fr;
-        gap: 17px;
-        padding: 0 5%;
-    }
+  .explore-strip {
+    font-size:16px;
+    letter-spacing:1px;
+    min-height:48px;
+    gap:8px;
+  }
 
-    .card {
-        display: grid;
-        grid-template-columns: 42% 58%;
-        min-height: 165px;
-        border-radius: 17px;
-    }
+  .cards {
+    grid-template-columns:1fr;
+    gap:17px;
+    padding:0 4%;
+  }
 
-    .card-image {
-        height: 100%;
-        min-height: 165px;
-    }
+  .card {
+    display:grid;
+    grid-template-columns:42% 58%;
+    min-height:170px;
+    border-radius:18px;
+  }
 
-    .card-body {
-        min-height: 0;
-        padding: 13px 10px;
-        justify-content: center;
-    }
+  .card-image {
+    height:100%;
+    min-height:170px;
+  }
 
-    .card h3 {
-        font-size: 18px;
-    }
+  .card-body {
+    min-height:0;
+    padding:12px 9px;
+    justify-content:center;
+  }
 
-    .card p {
-        font-size: 12px;
-    }
+  .card h3 {
+    font-size:18px;
+  }
 
-    .card-button {
-        margin-top: 10px;
-        padding: 8px 10px;
-    }
+  .card p {
+    font-size:12px;
+    line-height:1.35;
+  }
 
-    .footer {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-        padding: 15px 10px;
-        gap: 8px;
-    }
+  .card-button {
+    margin-top:10px;
+    padding:9px 10px;
+    min-width:85%;
+  }
 
-    .footer-side,
-    .footer-side:last-child {
-        text-align: center;
-    }
+  .footer {
+    grid-template-columns:1fr;
+    justify-items:center;
+    text-align:center;
+    padding:15px 10px;
+    gap:9px;
+  }
 
-    .footer-main {
-        white-space: normal;
-        width: min(100%, 520px);
-        font-size: 12px;
-    }
+  .footer-side,
+  .footer-side:last-child {
+    text-align:center;
+  }
 
-    .footer-arrows {
-        display: none;
-    }
+  .footer-main {
+    white-space:normal;
+    width:min(100%,520px);
+    font-size:12px;
+    line-height:1.5;
+  }
+
+  .footer-arrows {
+    display:none;
+  }
 }
 
 @media(max-width:390px) {
-    .main-nav a {
-        font-size: 8px;
-    }
+  .main-nav a {
+    font-size:8px;
+  }
 
-    .nav-icon {
-        font-size: 15px;
-    }
+  .nav-icon {
+    font-size:16px;
+  }
 
-    .card {
-        grid-template-columns: 38% 62%;
-    }
+  .card {
+    grid-template-columns:39% 61%;
+    min-height:178px;
+  }
 
-    .card-image {
-        min-height: 175px;
-    }
+  .card-image {
+    min-height:178px;
+  }
 
-    .card-body {
-        padding: 9px 7px;
-    }
+  .card-body {
+    padding:9px 7px;
+  }
 
-    .card h3 {
-        font-size: 16px;
-    }
+  .card h3 {
+    font-size:16px;
+  }
 
-    .card p {
-        font-size: 11px;
-    }
+  .card p {
+    font-size:11px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
-    *,
-    *:before,
-    *:after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-    }
+  *,
+  *:before,
+  *:after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
-
 </style>
 </head>
 
@@ -874,204 +780,140 @@ a {
 
 <header class="site-header">
 
-<a class="brand" href="#inicio" aria-label="NEXUS Inicio">
+  <a class="brand" href="#inicio" aria-label="NEXUS Inicio">
     <span class="brand-mark">N</span>
     <span class="brand-name">NEXUS</span>
-</a>
+  </a>
 
-<nav class="main-nav" aria-label="Navegación principal">
+  <nav class="main-nav" aria-label="Navegación principal">
+    <a class="active" href="#inicio"><span class="nav-icon">⌂</span>Inicio</a>
+    <a href="#ai"><span class="nav-icon">◉</span>NEXUS AI</a>
+    <a href="#social"><span class="nav-icon">♟</span>NEXUS SOCIAL</a>
+    <a href="#work"><span class="nav-icon">▣</span>NEXUS WORK</a>
+    <a href="#learn"><span class="nav-icon">▤</span>NEXUS LEARN</a>
+    <a href="#world"><span class="nav-icon">◎</span>NEXUS WORLD</a>
+  </nav>
 
-<a class="active" href="#inicio">
-    <span class="nav-icon">⌂</span>Inicio
-</a>
-
-<a href="#ai">
-    <span class="nav-icon">♧</span>NEXUS AI
-</a>
-
-<a href="#social">
-    <span class="nav-icon">♟</span>NEXUS SOCIAL
-</a>
-
-<a href="#work">
-    <span class="nav-icon">▣</span>NEXUS WORK
-</a>
-
-<a href="#learn">
-    <span class="nav-icon">▤</span>NEXUS LEARN
-</a>
-
-<a href="#world">
-    <span class="nav-icon">◎</span>NEXUS WORLD
-</a>
-
-</nav>
-
-<button class="profile-btn" id="profileButton" aria-label="Perfil">
-    ♟
-</button>
+  <button class="profile-btn" id="profileButton" aria-label="Perfil">♟</button>
 
 </header>
 
 <main>
 
-<section class="hero" id="inicio">
+  <section class="hero" id="inicio">
 
-<div class="earth" aria-hidden="true"></div>
-<div class="future-city" aria-hidden="true"></div>
+    <div class="earth" aria-hidden="true"></div>
+    <div class="future-city" aria-hidden="true"></div>
 
-<div class="hero-content">
+    <div class="hero-content">
 
-<h1>NEXUS</h1>
+      <h1>NEXUS</h1>
 
-<div class="tagline">
-EL FUTURO ESTÁ CONECTADO
-</div>
+      <div class="tagline">
+        EL FUTURO ESTÁ CONECTADO
+      </div>
 
-<h2>
-Bienvenido al universo <span>NEXUS</span>
-</h2>
+      <h2>
+        Bienvenido al universo <span>NEXUS</span>
+      </h2>
 
-<p>
-Un espacio donde la inteligencia, la tecnología, el conocimiento
-<br class="desktop-break">
-y las oportunidades se unen para construir un nuevo futuro.
-</p>
+      <p>
+        Un espacio donde la inteligencia, la tecnología,
+        el conocimiento y las oportunidades se unen
+        para construir un nuevo futuro.
+      </p>
 
-</div>
+      <a class="hero-cta" href="#modulos">
+        EXPLORAR NUESTRO UNIVERSO ↓
+      </a>
 
-</section>
+    </div>
 
-<div class="explore-strip" id="modulos">
-EXPLORA NUESTRO UNIVERSO
-</div>
+  </section>
 
-<section class="modules" aria-label="Módulos NEXUS">
+  <div class="explore-strip" id="modulos">
+    EXPLORA NUESTRO UNIVERSO
+  </div>
 
-<div class="cards">
+  <section class="modules" aria-label="Módulos NEXUS">
 
-<article class="card" id="ai">
+    <div class="cards">
 
-<div class="card-image ai-image" role="img" aria-label="Inteligencia artificial"></div>
+      <article class="card" id="ai">
+        <div class="card-image ai-image" role="img" aria-label="Inteligencia artificial"></div>
+        <div class="card-body">
+          <h3>NEXUS AI</h3>
+          <p>Inteligencia artificial, asistencia y nuevas posibilidades.</p>
+          <button class="card-button" data-module="AI">
+            <span>◉</span>Explorar →
+          </button>
+        </div>
+      </article>
 
-<div class="card-body">
+      <article class="card" id="social">
+        <div class="card-image social-image" role="img" aria-label="Personas conectadas"></div>
+        <div class="card-body">
+          <h3>NEXUS SOCIAL</h3>
+          <p>Conecta personas, comparte ideas y crea comunidades.</p>
+          <button class="card-button" data-module="SOCIAL">
+            <span>♟</span>Explorar →
+          </button>
+        </div>
+      </article>
 
-<h3>NEXUS AI</h3>
+      <article class="card" id="work">
+        <div class="card-image work-image" role="img" aria-label="Colaboración profesional"></div>
+        <div class="card-body">
+          <h3>NEXUS WORK</h3>
+          <p>Trabajo, proyectos y oportunidades profesionales.</p>
+          <button class="card-button" data-module="WORK">
+            <span>▣</span>Explorar →
+          </button>
+        </div>
+      </article>
 
-<p>
-Inteligencia artificial,<br>
-asistencia y nuevas<br>
-posibilidades.
-</p>
+      <article class="card" id="learn">
+        <div class="card-image learn-image" role="img" aria-label="Aprendizaje y formación"></div>
+        <div class="card-body">
+          <h3>NEXUS LEARN</h3>
+          <p>Aprendizaje, formación y desarrollo personal.</p>
+          <button class="card-button" data-module="LEARN">
+            <span>▤</span>Explorar →
+          </button>
+        </div>
+      </article>
 
-<button class="card-button" data-module="AI">
-<span>♧</span>Explorar →
-</button>
+      <article class="card" id="world">
+        <div class="card-image world-image" role="img" aria-label="Planeta Tierra y conexión global"></div>
+        <div class="card-body">
+          <h3>NEXUS WORLD</h3>
+          <p>Información, conexión global y descubrimiento.</p>
+          <button class="card-button" data-module="WORLD">
+            <span>◎</span>Explorar →
+          </button>
+        </div>
+      </article>
 
-</div>
-</article>
+    </div>
 
-<article class="card" id="social">
-
-<div class="card-image social-image" role="img" aria-label="Personas conectadas"></div>
-
-<div class="card-body">
-
-<h3>NEXUS SOCIAL</h3>
-
-<p>
-Conecta personas,<br>
-comparte ideas y<br>
-crea comunidades.
-</p>
-
-<button class="card-button" data-module="SOCIAL">
-<span>♟</span>Explorar →
-</button>
-
-</div>
-</article>
-
-<article class="card" id="work">
-
-<div class="card-image work-image" role="img" aria-label="Colaboración profesional"></div>
-
-<div class="card-body">
-
-<h3>NEXUS WORK</h3>
-
-<p>
-Trabajo, proyectos y<br>
-oportunidades<br>
-profesionales.
-</p>
-
-<button class="card-button" data-module="WORK">
-<span>▣</span>Explorar →
-</button>
-
-</div>
-</article>
-
-<article class="card" id="learn">
-
-<div class="card-image learn-image" role="img" aria-label="Libros y aprendizaje"></div>
-
-<div class="card-body">
-
-<h3>NEXUS LEARN</h3>
-
-<p>
-Aprendizaje, formación<br>
-y desarrollo personal.
-</p>
-
-<button class="card-button" data-module="LEARN">
-<span>▤</span>Explorar →
-</button>
-
-</div>
-</article>
-
-<article class="card" id="world">
-
-<div class="card-image world-image" role="img" aria-label="Planeta Tierra"></div>
-
-<div class="card-body">
-
-<h3>NEXUS WORLD</h3>
-
-<p>
-Información, conexión<br>
-global y descubrimiento.
-</p>
-
-<button class="card-button" data-module="WORLD">
-<span>◎</span>Explorar →
-</button>
-
-</div>
-</article>
-
-</div>
-</section>
+  </section>
 
 </main>
 
 <footer class="footer">
 
-<div class="footer-side">
-Conecta · Aprende · Trabaja · Descubre
-</div>
+  <div class="footer-side">
+    Conecta · Aprende · Trabaja · Descubre
+  </div>
 
-<div class="footer-main">
-NEXUS © 2026 · UN UNIVERSO DE POSIBILIDADES
-</div>
+  <div class="footer-main">
+    NEXUS © 2026 · UN UNIVERSO DE POSIBILIDADES
+  </div>
 
-<div class="footer-side">
-Juntos hacia un futuro mejor
-<span class="footer-arrows">❯❯</span>
-</div>
+  <div class="footer-side">
+    Juntos hacia un futuro mejor
+    <span class="footer-arrows">❯❯</span>
+  </div>
 
 </footer>
 
@@ -1079,99 +921,118 @@ Juntos hacia un futuro mejor
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
 
-<div class="modal-box">
+  <div class="modal-box">
 
-<h2 id="modalTitle">NEXUS</h2>
+    <h2 id="modalTitle">NEXUS</h2>
 
-<p id="modalText"></p>
+    <p id="modalText"></p>
 
-<button class="modal-close" id="closeModal">
-VOLVER
-</button>
+    <button class="modal-close" id="closeModal">
+      VOLVER
+    </button>
 
-</div>
+  </div>
+
 </div>
 
 <script>
 
 (()=>{
+  const descriptions = {
 
-const info = {
+    AI:"NEXUS AI: inteligencia artificial, asistencia y herramientas para crear. Para ofrecer respuestas reales habrá que conectar un servicio de inteligencia artificial.",
 
-AI: "NEXUS AI: inteligencia artificial, asistencia y herramientas para crear. Para ofrecer respuestas reales habrá que conectar un servicio de IA.",
+    SOCIAL:"NEXUS SOCIAL: conecta personas, comparte ideas y crea comunidades. Los perfiles, publicaciones y mensajes necesitarán un sistema de usuarios y almacenamiento.",
 
-SOCIAL: "NEXUS SOCIAL: conecta personas, comparte ideas y crea comunidades. Los perfiles, publicaciones y mensajes requieren un sistema de usuarios y almacenamiento.",
+    WORK:"NEXUS WORK: trabajo, proyectos y oportunidades profesionales. La gestión de ofertas y solicitudes se añadirá mediante un servicio específico.",
 
-WORK: "NEXUS WORK: trabajo, proyectos y oportunidades profesionales. La gestión de ofertas y solicitudes se añadirá mediante un servicio específico.",
+    LEARN:"NEXUS LEARN: aprendizaje, formación y desarrollo personal. Los cursos y el seguimiento del progreso se incorporarán en una siguiente etapa.",
 
-LEARN: "NEXUS LEARN: aprendizaje, formación y desarrollo personal. Los cursos y el seguimiento del progreso se incorporarán en una siguiente etapa.",
+    WORLD:"NEXUS WORLD: información, conexión global y descubrimiento. Sus herramientas de exploración se ampliarán en futuras versiones.",
 
-WORLD: "NEXUS WORLD: información, conexión global y descubrimiento. Sus herramientas de exploración se ampliarán en futuras versiones.",
+    PERFIL:"El área de perfil permitirá crear una cuenta e iniciar sesión cuando se conecte el sistema de usuarios."
 
-PERFIL: "El área de perfil permitirá crear una cuenta e iniciar sesión cuando se conecte el sistema de usuarios."
+  };
 
-};
+  const modal = document.getElementById("modal");
+  const title = document.getElementById("modalTitle");
+  const message = document.getElementById("modalText");
+  const close = document.getElementById("closeModal");
 
-const modal = document.getElementById("modal");
-const title = document.getElementById("modalTitle");
-const text = document.getElementById("modalText");
-const close = document.getElementById("closeModal");
+  let previousFocus = null;
 
-let prior = null;
+  function openModal(key) {
 
-function open(key) {
-
-    prior = document.activeElement;
+    previousFocus = document.activeElement;
 
     title.textContent =
-        key === "PERFIL" ? "MI PERFIL" : "NEXUS " + key;
+      key === "PERFIL" ? "MI PERFIL" : "NEXUS " + key;
 
-    text.textContent = info[key];
+    message.textContent = descriptions[key];
 
     modal.classList.add("open");
 
     document.body.style.overflow = "hidden";
 
     close.focus();
-}
 
-function hide() {
+  }
+
+  function closeModal() {
 
     modal.classList.remove("open");
 
     document.body.style.overflow = "";
 
-    if (prior) prior.focus();
-}
+    if(previousFocus) {
+      previousFocus.focus();
+    }
 
-document.querySelectorAll("[data-module]").forEach(button => {
+  }
+
+  document.querySelectorAll("[data-module]").forEach(button => {
 
     button.addEventListener("click", () => {
+      openModal(button.dataset.module);
+    });
 
-        open(button.dataset.module);
+  });
+
+  document.getElementById("profileButton").addEventListener("click", () => {
+    openModal("PERFIL");
+  });
+
+  close.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", event => {
+
+    if(event.target === modal) {
+      closeModal();
+    }
+
+  });
+
+  document.addEventListener("keydown", event => {
+
+    if(event.key === "Escape" && modal.classList.contains("open")) {
+      closeModal();
+    }
+
+  });
+
+  const navLinks = [...document.querySelectorAll(".main-nav a")];
+
+  navLinks.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      navLinks.forEach(item => item.classList.remove("active"));
+
+      link.classList.add("active");
 
     });
 
-});
-
-document.getElementById("profileButton")
-.addEventListener("click", () => open("PERFIL"));
-
-close.addEventListener("click", hide);
-
-modal.addEventListener("click", event => {
-
-    if (event.target === modal) hide();
-
-});
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape" && modal.classList.contains("open")) {
-        hide();
-    }
-
-});
+  });
 
 })();
 
