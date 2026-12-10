@@ -21,14 +21,16 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--blanco);
-    background:
-        radial-gradient(ellipse at 50% 15%, #07365c 0%, transparent 48%),
-        radial-gradient(ellipse at 10% 65%, #041b3b 0%, transparent 40%),
-        linear-gradient(160deg, #020817, #03152d 60%, #020817);
-    min-height: 100vh;
-    overflow-x: hidden;
+margin: 0;
+min-height: 100vh;
+font-family: Arial, sans-serif;
+background:
+linear-gradient(
+rgba(5, 10, 25, 0.68),
+rgba(5, 10, 25, 0.78)
+),
+url("nexus-fondo.png") center center / cover fixed no-repeat;
+color: white;
 }
 
 /* ENCABEZADO */
@@ -649,7 +651,12 @@ document.addEventListener("keydown", function(e) {
 
 });
 
-function toggleAssistant() {
+function toggleAssistant() {@media (max-width: 768px) {
+body {
+background-attachment: scroll;
+background-position: center center;
+}
+    }
 
     const panel = document.getElementById("asistentePanel");
 
