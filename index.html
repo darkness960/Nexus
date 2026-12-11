@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#02091d">
 <meta name="description" content="NEXUS: conecta, aprende, trabaja y descubre un universo de posibilidades.">
-<title>NEXUS | El futuro está conectado — V5 móvil</title>
+<title>NEXUS | El futuro está conectado — V6 AI</title>
 <style>
 :root{
   --night:#020817;--navy:#031638;--blue:#087dff;--cyan:#00eaff;
@@ -231,6 +231,23 @@ a{color:inherit}
 .card:focus-within{border-color:#8ffaff;box-shadow:0 0 16px #5df5ff,0 0 35px #007bff;}
 .main-nav a:focus-visible,.hero-cta:focus-visible,.card-button:focus-visible,.profile-btn:focus-visible,.modal-close:focus-visible{outline:2px solid #fff;outline-offset:3px;}
 
+
+/* NEXUS V6 — interfaz del asistente AI */
+.ai-modal .modal-box{width:min(620px,100%);padding:22px;text-align:left;}
+.ai-modal .ai-heading{text-align:center;margin-bottom:5px;font-size:clamp(24px,6vw,32px)}
+.ai-status{text-align:center;color:#9cefff;font-size:12px;margin-bottom:14px;}
+.ai-chat{height:min(48vh,390px);min-height:220px;overflow-y:auto;padding:12px;border:1px solid #087dff88;border-radius:14px;background:#020b20;display:flex;flex-direction:column;gap:10px;}
+.ai-message{max-width:88%;padding:11px 13px;border-radius:14px;line-height:1.45;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;}
+.ai-message.bot{align-self:flex-start;background:#082d5b;border:1px solid #087dff;color:#eafaff;border-bottom-left-radius:4px;}
+.ai-message.user{align-self:flex-end;background:linear-gradient(100deg,#075dc7,#00a9d6);color:white;border-bottom-right-radius:4px;}
+.ai-form{display:flex;gap:8px;margin-top:12px;}
+.ai-form input{min-width:0;flex:1;padding:13px;border:1px solid #00cfff;border-radius:24px;background:#031633;color:white;font-size:15px;outline:none;}
+.ai-form input::placeholder{color:#a8c7df;}
+.ai-send{padding:0 17px;border:0;border-radius:24px;background:linear-gradient(100deg,#0066d9,#00bfff);color:white;font-weight:800;}
+.ai-note{font-size:11px;color:#9cb9d5;line-height:1.4;margin-top:9px;text-align:center;}
+.ai-modal .modal-close{display:block;margin:14px auto 0;}
+@media(max-width:760px){.ai-modal{padding:12px}.ai-modal .modal-box{padding:17px}.ai-chat{height:43vh;min-height:210px}.ai-form input{font-size:14px;padding:11px}.ai-send{padding:0 13px}}
+
 </style>
 </head>
 <body>
@@ -294,6 +311,24 @@ a{color:inherit}
   <div class="footer-side">Juntos hacia un futuro mejor <span class="footer-arrows">❯❯</span></div>
 </footer>
 
+<div class="modal ai-modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="modal-box">
+    <h2 class="ai-heading" id="aiTitle">NEXUS AI</h2>
+    <div class="ai-status">ASISTENTE OFICIAL · INTERFAZ V6</div>
+    <div class="ai-chat" id="aiChat" aria-live="polite">
+      <div class="ai-message bot">¡Hola! Soy NEXUS AI. Estoy listo para ayudarte a explorar ideas, aprender y organizar proyectos.
+
+La interfaz de conversación ya está preparada. La conexión con inteligencia artificial todavía requiere configurar un servidor seguro.</div>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input id="aiInput" type="text" maxlength="2000" placeholder="Escribe tu mensaje…" autocomplete="off" aria-label="Escribe tu mensaje">
+      <button class="ai-send" type="submit">Enviar</button>
+    </form>
+    <p class="ai-note" id="aiNote">La clave de API nunca debe colocarse en este archivo público de GitHub.</p>
+    <button class="modal-close" id="closeAi">VOLVER</button>
+  </div>
+</div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-box">
     <h2 id="modalTitle">NEXUS</h2>
@@ -305,7 +340,7 @@ a{color:inherit}
 <script>
 (()=>{
   const descriptions={
-    AI:"NEXUS AI: inteligencia artificial, asistencia y herramientas para crear. Para ofrecer respuestas reales habrá que conectar un servicio de inteligencia artificial.",
+    AI:"NEXUS AI",
     SOCIAL:"NEXUS SOCIAL: conecta personas, comparte ideas y crea comunidades. Los perfiles, publicaciones y mensajes necesitarán un sistema de usuarios y almacenamiento.",
     WORK:"NEXUS WORK: trabajo, proyectos y oportunidades profesionales. La gestión de ofertas y solicitudes se añadirá mediante un servicio específico.",
     LEARN:"NEXUS LEARN: aprendizaje, formación y desarrollo personal. Los cursos y el seguimiento del progreso se incorporarán en una siguiente etapa.",
@@ -332,14 +367,72 @@ a{color:inherit}
     if(previousFocus) previousFocus.focus();
   }
 
+  const aiModal=document.getElementById("aiModal");
+  const aiChat=document.getElementById("aiChat");
+  const aiForm=document.getElementById("aiForm");
+  const aiInput=document.getElementById("aiInput");
+  const aiNote=document.getElementById("aiNote");
+  const closeAi=document.getElementById("closeAi");
+  let aiPreviousFocus=null;
+
+  function addAiMessage(text,who){
+    const bubble=document.createElement("div");
+    bubble.className="ai-message "+who;
+    bubble.textContent=text;
+    aiChat.appendChild(bubble);
+    aiChat.scrollTop=aiChat.scrollHeight;
+  }
+  function openAi(){
+    aiPreviousFocus=document.activeElement;
+    aiModal.classList.add("open");
+    document.body.style.overflow="hidden";
+    aiInput.focus();
+  }
+  function closeAiModal(){
+    aiModal.classList.remove("open");
+    document.body.style.overflow="";
+    if(aiPreviousFocus) aiPreviousFocus.focus();
+  }
   document.querySelectorAll("[data-module]").forEach(button=>{
-    button.addEventListener("click",()=>openModal(button.dataset.module));
+    button.addEventListener("click",()=>{
+      if(button.dataset.module==="AI") openAi();
+      else openModal(button.dataset.module);
+    });
   });
+  aiForm.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const message=aiInput.value.trim();
+    if(!message) return;
+    addAiMessage(message,"user");
+    aiInput.value="";
+    const waiting=document.createElement("div");
+    waiting.className="ai-message bot";
+    waiting.textContent="Enviando mensaje…";
+    aiChat.appendChild(waiting);
+    aiChat.scrollTop=aiChat.scrollHeight;
+    try{
+      const response=await fetch("/api/chat",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message})
+      });
+      if(!response.ok) throw new Error("Servicio no disponible");
+      const data=await response.json();
+      waiting.textContent=data.reply||"El servicio respondió sin texto.";
+      aiNote.textContent="Conectado al servicio de NEXUS AI.";
+    }catch(error){
+      waiting.textContent="Todavía no estoy conectado al motor de inteligencia artificial. Tu mensaje se mostró correctamente, pero falta configurar el servidor seguro /api/chat. No pongas claves privadas en GitHub.";
+      aiNote.textContent="Modo interfaz: listo. Conexión IA: pendiente de configurar en un servidor seguro.";
+    }
+  });
+  closeAi.addEventListener("click",closeAiModal);
+  aiModal.addEventListener("click",event=>{if(event.target===aiModal)closeAiModal()});
   document.getElementById("profileButton").addEventListener("click",()=>openModal("PERFIL"));
   close.addEventListener("click",closeModal);
   modal.addEventListener("click",event=>{if(event.target===modal)closeModal()});
   document.addEventListener("keydown",event=>{
-    if(event.key==="Escape"&&modal.classList.contains("open"))closeModal();
+    if(event.key==="Escape"&&aiModal.classList.contains("open"))closeAiModal();
+    else if(event.key==="Escape"&&modal.classList.contains("open"))closeModal();
   });
 
   const navLinks=[...document.querySelectorAll(".main-nav a")];
@@ -350,4 +443,4 @@ a{color:inherit}
 })();
 </script>
 </body>
-  </html>
+</html>
